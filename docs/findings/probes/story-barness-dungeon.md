@@ -19,7 +19,7 @@ filed tests/scenarios/story-barness-dungeon/trace.jsonl (42256 frames)
 - f24118 → 24225: left and re-entered 280150. **This resets the blocks** (confirmed).
 - I pushed the 4 blocks in order 4, 3, 2, 1 (rightmost first, after jumping over the others). Each falls into a 2-wide, 2-deep notch at the left edge of the right-hand pool, making a 2×2 slab flush with the floor: f25573, f26162, f27574, f29004. Pushing a block into a neighbour first jams both; I re-entered the room to fix that.
 - Deep water acts as a pit: −8 HP and back to the ledge. Arche cannot swim.
-- The far shore (x ≥ 257700) is about 31600 past the slab's edge. A plain dash-jump covers only about 22000. `rd search` found a crossing (f29188) that chains **air Jumpkicks (`R U X`) during a long jump**. The way back was found the same way (f29667).
+- The far shore (x ≥ 257700) is about 31600 past the slab's edge. A plain dash-jump covers only about 22000. `rd search` found a crossing (f29188; inputs chain air Jumpkicks `R U X` in a long jump), but **Arche lands on blocks just under the water surface** — the kicks add no distance; no movement tech (OWNER 2026-11-28, from the clip; an earlier write-up claimed the kicks carried her across). The way back was found the same way (f29667).
 - f29458–29506: the **heart lever is actor 280150501 at x 289600**, at the far right of 280150. Examining it shows "In the distance, you can hear the sound of machinery activating." and sets object flag 280115502 = 1.
 - f29983: 280115 (zone 2 of 280150, x 176000). Its heart gate is now open. Zones: 1 → 270120 (the shortcut), 3 → 280150, 2 → 280160 at x 124800 (the "tunnel").
 - f30184 / f30225: two F2 quick-heals (36 → 108 → 172). These were the last healing items.
