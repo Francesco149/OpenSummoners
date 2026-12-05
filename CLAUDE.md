@@ -223,7 +223,7 @@ runs the port with NO retail code (data sections only); `rhost.exe --standalone`
   standalone **mod loader** (proxy `version.dll` + LuaJIT + native-mod C ABI) lives in
   `../sotes-mod-loader` (orient from ITS `docs/HANDOFF.md`; sessions on it START there), with
   the author's mods + registry in `../sotes-mods`; the injected EN-SE **trainer** is
-  `tools/sotes_trainer` (RE map `SE_CODE_MAP.md`; MCP `sotes_trainer` in `.mcp.json`). All RE the SAME
+  `tools/sotes_trainer` (RE map `SE_CODE_MAP.md`; archived: its MCP is gone, the trainer is being rebuilt in the mod loader (`../sotes-mods/mods/trainer`)). All RE the SAME
   binary family, so findings transfer BOTH ways — cite them when a VA/struct is already reversed: safepoint
   `0x437c70`, kb_poll `0x5e2a10` (kbd dev `*(0x92d5bc)`) — OLD SE build (md5 `3fe1bc9f`) VAs, moved by the
   2026-08-09 SE update: current ones in the loader's HANDOFF; cross-check `docs/findings/mod-loader-crossref.md` —, main-window class
