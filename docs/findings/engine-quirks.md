@@ -5298,3 +5298,17 @@ smoothness"):
 - Cost (Windows not measured): Wine's dib engine builds a polygon region per segment and per round join
   and unions them (`NtGdiCombineRgn`): 43 % (Arc) + 14 % (Polyline) of the game thread with three casters on screen on
   the Deck, frame dips to 25–40 fps.
+
+### #190 — room entry re-decodes every sprite bank the room draws; the 8 → 24-bit converter dominates (2026-12-06)
+
+From a perf profile of the harpy door (410210 → 410190) under wine and on the Steam Deck
+(`../sotes-mod-loader/docs/STEAMDECK.md` "Room entry, round 4"):
+- The banks are decoded lazily by the frame getter 0x418470 → 0x4184a0 inside the first frame that draws them, and
+  room entry decodes them again **every** time (going back and forth: re-entries stall ~80 % as long as the first).
+- On a 24 / 32-bit display (the SE) each 8-bit sheet goes through bitmap_session's converter 0x5b74f0 (SE-EN
+  0x5df7e0, SE-JP 0x5dd4a0; same 293 bytes): 67 % of the stall under wine (~8 Mpx a door). It re-reads stride /
+  pixels / palette per pixel. Output layout: dst[3 * (y * stride + x)] with stride = the 8-bit stride (= width:
+  0x5b6f10 sets stride = width * bpp / 8), so no row padding; LocalAlloc(LPTR, 3 * h * w).
+- The 2012 edition runs a 16-bit display: 0x5b7310 instead, 0x5b74f0 never runs.
+- The rest of the stall is page faults on fresh LocalAlloc blocks (resource load 0x5b7800, the converter's output)
+  and the cut 0x5b9910.
