@@ -5282,3 +5282,19 @@ Measured on a Steam Deck (2026-12-06; SE EN on Proton 11.0-3, enold on Proton Ex
   examine, RT change character, LT quick-heal, Start menu, LB / RB follow / magic-use, right stick spells 1-4).
 - SteamStub decrypts `.text` while it is writable and restores PAGE_EXECUTE_READ afterwards: a code hash can match
   while the page is not yet executable (a MinHook detour then fails with MH_ERROR_NOT_EXECUTABLE).
+
+### #189 — magic circles are GDI wide-pen strokes on the back-buffer DC (2026-12-06)
+
+From the enold decompile + a Steam Deck profile (`../sotes-mod-loader/docs/STEAMDECK.md` "Combat, title and boot
+smoothness"):
+- The casting circle (character-effect drawer `0x48ef40`, `rd_48ef40`) draws onto the back buffer's GDI DC: while it
+  opens (`field_8 < 500`) a horizontal 2-point `Polyline` (`0x5b5eb0`); then, per pen of its pen group, four
+  full-ellipse `Arc`s (start = end = 0,0: radii 64 / 76 / 92 / 96 x `field_E` / 1000, vertical radius x
+  (`field_8` − 500) / 500 — the squash of the opening animation) and the pentagram `Polyline`s (4 / 5 / 6 / 9 points).
+- The pen group is a glow stack made by `0x582d10` (`al_582d10`): capacity 4 → `CreatePen(PS_SOLID, …)` widths 15, 11,
+  7 (colours stepped by `0x5b5f50`), then the 1-px core pen (`a9 = 1`).  `0x579bd0` registers four such groups
+  (`0x582d10(0xC / 0xA / 0xB / 0xD, group, 4, colour, …, 0xF, 4, 1)`: width 15 − k·4).  So one circle = 16 arcs a frame,
+  12 of them wide (+ the pentagram under the same pens): solid geometric pens, round caps / joins.
+- Cost (Windows not measured): Wine's dib engine builds a polygon region per segment and per round join
+  and unions them (`NtGdiCombineRgn`): 43 % (Arc) + 14 % (Polyline) of the game thread with three casters on screen on
+  the Deck, frame dips to 25–40 fps.
