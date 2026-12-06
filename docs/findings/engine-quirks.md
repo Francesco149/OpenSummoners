@@ -5262,3 +5262,23 @@ earlier calls left in those three stack slots (`[esp+20h/24h/28h]` at `0x48149f`
   coordinates 0x49a20 / 0x4d8a0 / 0x3e4e0 / 0x38d60, 5, 0, heap pointers) → no damage box.
 - Effect: the retract phase's damage box (and its hit sparks + RNG draws) exists or not depending on unrelated code that
   ran before. Same class as #182 (pillar 5). SE: not mapped yet.
+
+### #188 — under Proton the BGM is silent and steals the window focus; windowed mode renders uncapped (2026-12-06)
+
+Measured on a Steam Deck (2026-12-06; SE EN on Proton 11.0-3, enold on Proton Experimental 11), from
+`../sotes-mod-loader/docs/STEAMDECK.md`:
+- The music path of quirk 25 (WMA resource → `%TEMP%\lizXXXX.wma` → DirectShow `RenderFile`, `0x5bc150` / `0x5bab10`)
+  meets Proton's media converter, which has no WMA decoder and substitutes a placeholder VIDEO stream.  Audio is exact
+  zero, and quartz opens a top-level 320x240 "ActiveMovie Window" per track; gamescope focuses it, so the game window
+  never receives input.  The game never touches IVideoWindow (it assumes an audio-only graph).
+- Tracks: enold `sotesw.dll` 46 ASF files; SE `sotesw.dll` 46 + `sotesp.dll` 2 + `sotesx_d2.dll` 13 (arranged) +
+  `sotesd_en.dll` 1 = 62 unique.  The temp file is the resource byte for byte (ASF File Properties size = resource).
+- In windowed mode (game mode 2, GDI blit) nothing paces the present: the title loop runs ~460 fps under Proton
+  (11.6 W APU on the Deck).  The room loop's ticks stay at 62.5/s (GetTickCount budget), independent of the display.
+- enold's DirectInput 7 joystick enumeration (`0x5ba120`, `EnumDevices(DIDEVTYPE_JOYSTICK, …, DIEDFL_ATTACHEDONLY)`)
+  finds an Xbox pad under wine; its default pad layout (Options → Gamepad Setup, 0-based DInput buttons on an Xbox
+  pad): jump 1 (B), attack 2 (X), magic 3 (Y), examine —, change character 8 (L3), menu 9 (R3), spellbook 4 (LB),
+  pause —, POV 6 (Back), healing item 0 (A).  The SE ships an XB-style default instead (A attack, B jump, Y magic, X
+  examine, RT change character, LT quick-heal, Start menu, LB / RB follow / magic-use, right stick spells 1-4).
+- SteamStub decrypts `.text` while it is writable and restores PAGE_EXECUTE_READ afterwards: a code hash can match
+  while the page is not yet executable (a MinHook detour then fails with MH_ERROR_NOT_EXECUTABLE).
