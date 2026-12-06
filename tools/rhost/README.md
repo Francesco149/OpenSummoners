@@ -233,6 +233,21 @@ with NO RESULT). A retail crash under wine can hang the batch in `winedbg --auto
 rng equal) — not reproduced by `det --target wine`. Use it when the Windows box is unavailable or
 for wide parallel sweeps.
 
+## Decompile + gate notes (moved from CLAUDE.md, 2026-12-06)
+
+- **IDA export order:** decompile AFTER class recovery with a cleared cfunc cache (`oss_ida_export.py`, 2026-10-16).
+  Before that, ~19.7k lines showed callers of now-thiscall methods WITHOUT their `this`, and decomp2c's "caller's this"
+  guess was wrong in places (e.g. `beh_47adb0(c, …)` vs retail's `ecx = v43`). After touching the exporter:
+  `ida.py export --kb --fresh`.
+- **IDA pointer-typing trap:** an int IDA typed as `_DWORD *` makes `v86 += 6000` mean +24000 in the asm
+  (`char_physics` boost bug, 2026-10-16). Check `+=` / `-=` on pointer-typed locals (esp. `vN = (_DWORD *)this->field_X`)
+  against the asm.
+- **Hybrid on wine:** `corpus --check --hybrid` also compares the state hash every 600 frames (`expected.wine.json`
+  `sem_series`, `semv`): transient divergences a room reload erases show there; `hookbisect SCEN --frames N` names the
+  breaking hook.
+- **Chain leaves:** corpus / verify / coverage run only each prefix chain's LEAF (`rhost.py legs`); `--all` (every leg,
+  their 120-frame idle tails + end-state hashes) before a release, not per batch.
+
 ## Not yet
 
 JP-SE profile, joystick recording, EN-old game data on maximus for wine.
