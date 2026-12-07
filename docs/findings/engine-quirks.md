@@ -5312,3 +5312,49 @@ From a perf profile of the harpy door (410210 → 410190) under wine and on the 
 - The 2012 edition runs a 16-bit display: 0x5b7310 instead, 0x5b74f0 never runs.
 - The rest of the stall is page faults on fresh LocalAlloc blocks (resource load 0x5b7800, the converter's output)
   and the cut 0x5b9910.
+
+### #191 — party voice sets: the voice-line table, its bank selector, and what each group means (2026-12-07)
+
+Static RE (enold IDA + the port's transcriptions, SE cross-checked). Full id lists per character: `../recettear-mods/docs/mods/summoners-assets.md` §5h.
+- **Voice-line table** (36-byte rows, end at code 0): enold `0x691018` (283 rows), SE-EN `0x65b0e8`, SE-JP
+  `0x6590e8` (294). The row fields:
+  - +0 the character code;
+  - +4 u16 the group;
+  - +8 u16 the sound-slot (sys+0x364 + 4·n);
+  - +0xa u16 the non-deluxe WAVE id;
+  - +0xc the cooldown;
+  - **+0x18 the non-deluxe bank: 0 `sotesd`, -1 `sotesp`, 1 the exe (NULL HMODULE)** (SE registrar `0x59b3b0`;
+    `0x92b218` = sotesp, `0x92b228` = sotesd, `0x92b220` = voice in the current SE build);
+  - +0x1c u16 the deluxe id (`sotesx_s`; 0 = none, 0x7fff = deliberately silent);
+  - +0x20 the volume bias.
+  - enold rows already carry the deluxe ids, although enold never loads a voice bank.
+- **Groups** (`char_voice_init` 0x4289f0 builds 74 of them, the SE 75; cue `0x445fd0` / play `0x4099a0`):
+  - attacks and moves:
+    - 1–5 attack shouts by skill (`0x461790` Arche, `0x45e830` Sana / Stella);
+    - 6 Stella's rising column / Chiffon;
+    - 7 evade (roll / Leap Back);
+    - 8 Arche pushing a crate (pose 114, ≥ 40 ticks);
+  - hurt and down:
+    - 9 the flinch;
+    - 11 the stagger-break knockdown (pose 107 = `char_member_pose_set` a);
+    - 12 the death pose 111 / 115 and the blown-back 112;
+    - 13 respawn after a pit / falling off the map (`0x4895c0`);
+    - 16 falling asleep (pose 117);
+    - 17 / 18 / 19 hit-kind hurts: 8 / 14 fire "atsui!" (or a pit of kind 3) and 12 ice "tsumetai!" (other pits),
+      each 20 %; 19 for kinds 13 / 16 (`0x457ff0` poses 98 / 99);
+    - 20 the sleep loop (no clip in either bank);
+  - party events (through the party broadcaster `0x409520`):
+    - 21 / 22 battle start (`0x58e780`: the top threat < 40 → 21, else 22: the same split as BGM 40 / 41);
+    - 23 the victory fanfare `0x408730(0)` (BGM 31);
+    - 24 the Mark of Heroism `0x408730(1)` (BGM 30);
+  - 25 / 26 Sana / Stella's pose 10, crouched on the ground ("eetto...", then "atta!" queued);
+  - the level-up cue `0x55fdb0` queues enold 67 / SE 72;
+  - skill groups ≥ 27 are one per skill (Arche's sword skills; Sana's and Stella's spells via `0x45a300`'s
+    group-by-skill switch).
+- **Group numbers differ between editions** for every group ≥ 27: the SE inserted groups for its new skills (Final
+  Combo Slash, Crystal Bloom, Shooting Star, Dancing Swords, Sana's "is under attack!" call `0x4957d0` 27 / 28).
+  The clip ids did not change: every shared non-deluxe id is byte-identical between enold and SE `sotesd` / `sotesp`
+  (186 clips). SE-only lines are `sotesp` 22001..22007 and the SE exe's own WAVE 22001..22005, with no deluxe
+  variant.
+- Not every row is a voice in `sotesd`: Arche's Twirling Slash / Full Moon and some of Sana's lines are `sotesp`
+  1007..1012 (bank -1). They are spoken skill names, not effects.
