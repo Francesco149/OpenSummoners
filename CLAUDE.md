@@ -28,15 +28,13 @@ Rolling checkpoint detail: `docs/memories/HANDOFF.md`; changelog: `docs/PROGRESS
 - **Probes:** `--watch-write`, `--trap`/`--trap-mem`, `--shadow-from`, `coverage`, `--dump-at` + `rhs.py`,
   `--shot-at`/`--shot-every` (rhost README).
 - **Windows:** gate host **`ssh galaxybook`** (since 2026-11-25; cutestation `win-wifi` fb-flakes, parity-ledger R12),
-  task `oss-rhost-runner`, `C:\oss-rhost\`, binary `oss-rhost.exe`. openrecet shares boxes and kills `rhost.exe` by
-  name: **never kill anything by exe NAME there.** Wine (`--target wine`, headless; bunker else maximus) = logic oracle.
+  task `oss-rhost-runner`, `C:\oss-rhost\`, binary `oss-rhost.exe`. Wine (`--target wine`, headless; bunker while its ssh is open, else maximus) = logic oracle.
   IDA 9.4 headless: `python3 tools/ida/ida.py export [--kb] [--fresh]`.
 - **Removed 2026-10-31 (USER):** the pre-rhost loop (from-scratch front end, Frida, Ghidra, diff lenses, Trace
   Studio, WSL launcher; `docs/PROGRESS.md`, last commit `57b8ccb`). Don't resurrect: extend rhost.
 
 ## Conventions
-- **Terse prose** (responses, docs, commits): telegraphic, symbols OK; code / hex / paths / numbers verbatim. Batch
-  independent probes in one turn. Delegate mechanical search / build runs to a cheaper subagent; keep decomp / parity /
+- **Terse prose** (responses, docs, commits): telegraphic, symbols OK; code / hex / paths / numbers verbatim.  Delegate mechanical search / build runs to a cheaper subagent; keep decomp / parity /
   porting in the main loop. Data + revert: `docs/audits/2026-06-21-output-efficiency.md`. Orchestration:
   `docs/AGENT-WORKFLOW.md` (update it when a pattern helps or burns you).
 - **Faithful port, drawcall per drawcall (USER).** Bit-exact is the bar: confirmed = rhost says so (shadow 0
@@ -63,7 +61,6 @@ Rolling checkpoint detail: `docs/memories/HANDOFF.md`; changelog: `docs/PROGRESS
 - **Commits:** logical units as you go, direct to `master`, build + test first, no `git add -A`, trailer by HEREDOC
   (the attribution line from the session). Push only when asked (or by the daily build).
 - **Everything inside `nix develop`** (`command not found` ⇒ forgot the dev shell; its banner goes to stdout).
-- Offer `/clear` at milestone breakpoints.
 
 ## Run / build
 - **Build:** `nix develop --command bash tools/rhost/build.sh` → `build/rhost/rhost.exe` + the standalone (objects
@@ -75,7 +72,8 @@ Rolling checkpoint detail: `docs/memories/HANDOFF.md`; changelog: `docs/PROGRESS
 - **Play / look:** `rhost.py run SCEN --show`, `--shot-at`; no-retail-code proof `tools/standalone/prove_no_retail_code.py`.
 
 ## The binary & paths
-- **Game:** `/mnt/c/Program Files (x86)/Steam/steamapps/common/Fortune Summoners/`; `sotes.exe` (32-bit, MSVC ~2012,
+- **Game:** on cutestation, `C:\Program Files (x86)\Steam\steamapps\common\Fortune Summoners\` (`tools/setup.sh`: `OPENSUMMONERS_GAME_DIR`);
+  `sotes.exe` (32-bit, MSVC ~2012,
   Steam-DRM) unpacked to `vendor/unpacked/sotes.unpacked.exe` by `tools/setup.sh`; DDraw 7 / DSound / DInput.
   rhost's copies: `C:\oss-rhost\game\<edition>\`, `/mnt/ephemeral/opensummoners/game/`.
 - **Siblings (read-only):** `/opt/src/openrecet` (rhost's model), `/opt/src/OpenMare`.
@@ -90,6 +88,4 @@ Rolling checkpoint detail: `docs/memories/HANDOFF.md`; changelog: `docs/PROGRESS
 - Standalone: `docs/standalone.md`. Debt: `docs/port-debt.md`. RE index: `docs/findings/INDEX.md`. Strategy: `docs/PLAN.md`.
 
 ## Storage (maximus)
-Run output (`/mnt/ephemeral/opensummoners/rhost-runs/`, `wine/root/runs/`) lives on cold: check `OFFLOADED.md` /
-`offload where|fetch` before recreating anything; park finished batches with `offload park --fast`. Policy: maximus
-`/opt/src/maximus/AGENTS.md` "Disk space".
+Run output (`/mnt/ephemeral/opensummoners/rhost-runs/`, `wine/root/runs/`) lives on cold.
