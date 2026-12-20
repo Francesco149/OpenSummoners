@@ -79,6 +79,9 @@ Steam depot 1381771 manifest `8937451234852919028` (was buildid 24635888). **3 f
     default Additional (0) → **Original (1)**; setting 22 *Auto-Advance with Voice* key 2055 → 2056, default 1 → **0**. So a fresh
     config plays the event voices but the ORIGINAL combat voices. New keys suggest an old config's two choices are not carried
     over (inferred from the key change, not tested with an old `config.dat`).
+  - *Select Combat Voice* (Options → Sound Settings) takes effect at the NEXT START: the sounds are registered once at boot (EN
+    `0x581c40` → registrar `0x59b3c0`). Checked through the menu: 0 / 206 rows from the voice bank after Save and Exit, 206 / 206
+    after a restart. "Additional Voices" = the set the old voice patch played (215 voice-line rows with the same clip ids).
   - Sound-def table: 6 rows that were "silent in deluxe" (`0x7fff`) now have clips: groups 344 / 345 / 346 → 2327, 439 → 2438,
     436 / 437 → 2435 (206 voiced rows, was 200).
   - The monster-SFX registrar bug (deluxe id 0 rows dropped while the additional voices are on) is **still there**: 0 / 58 rows
