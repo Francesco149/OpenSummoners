@@ -4054,6 +4054,9 @@ new title animation, …). Struct layouts mostly hold (zdd present-mode `+0x164`
 `+0x16c` — Flip `0x5e14e0`), but not all (app-state pump flag `+0x1c` → `+0x20`). A VA from one
 edition never transfers blindly (cf. `game-editions-and-voice.md`).
 
+(2026-12-20: build 27429345 = a light recompile of this one + the event voices; every VA moved, no struct offset did:
+`game-editions-and-voice.md`.)
+
 ### #129 — boot presents ~47 "Now Loading NN%" frames before the title — they count in the Flip index
 The scene driver's "Music was set" stage `0x5752e0` (17 KB) extracts every BGM track from `sotesw.dll`
 to a temp `.wma`, registers it with the music manager (`0x5bc7c0`), then per track: clear the back

@@ -197,7 +197,8 @@ Census recipe for the next site: `run X --dump-at end` pure vs hooked → `rhs.p
 ## Editions (`--edition`, or `{"meta":{"edition":…}}` in the trace)
 
 `enold` (EN Steam 2012, the port's target) and `ense-en` (EN Steam SE build 24635888,
-2026-08-10). Each is a row in `EDITIONS` (rhost.c): the engine VAs the host touches. SE values come
+2026-08-10; NOT the current Steam build 27429345, which the `ense-en` IDA export now is: the VA list to move
+rhost is in `docs/findings/game-editions-and-voice.md`). Each is a row in `EDITIONS` (rhost.c): the engine VAs the host touches. SE values come
 from `tools/ida/crosswalk.py`. Game data: `C:\oss-rhost\game\{enold,ense}\` (pristine copies,
 `win/stage-game.ps1`).
 

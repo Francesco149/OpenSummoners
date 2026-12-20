@@ -5,6 +5,10 @@ edition** (the Steam `sotes` build) — English text, Japanese voice acting (bot
 dialogue lines *and* the characters' battle grunts) — which the official English release
 never shipped. Drop-in DLL; **the game exe is not modified.**
 
+> **Not needed any more (2026-12-20).** The Steam special edition now ships the Japanese voices itself (build 27429345). This
+> patch targets the July 2026 build and does nothing on newer ones. For the additional *battle* voices: Options → Select Combat
+> Voice → Additional Voices.
+
 ## Install — paste one line into PowerShell
 
 ```powershell

@@ -26,7 +26,7 @@ Cite the `by-address/<va>.c` form (addresses are stable; names rename).
 
 - **[game-editions-and-voice.md](game-editions-and-voice.md)** — the JP-SE / EN-SE /
   EN-old build matrix: file inventory, shared-vs-different asset DLLs (with hashes), the
-  voice-line architecture (`sotesx_s.dll` = 1,448 `WAVE` clips, **JP-only**), which engine
+  voice-line architecture (`sotesx_s.dll` = 1,448 `WAVE` clips; JP-only until Steam SE build 27429345, 2026-12-20), which engine
   loads which DLL, and why the English builds are silent. Grows as we compare more.
 - **[ense-voice-monster-se-drop.md](ense-voice-monster-se-drop.md)** — reported JP-voice-patch monster
   silence (Ghost Warlock/Black Harpy/Babymage in Mystery Dungeon). **NOT REPRODUCED** across 6 live

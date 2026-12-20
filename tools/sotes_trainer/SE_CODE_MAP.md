@@ -11,6 +11,7 @@ this whenever an SE VA/offset is verified.
 >   SE update (md5 `c382ced3…` = the port's `ense-en` IDA export) moved them: `0x437c70` is mid-function
 >   there, the world pointer is `0x92dfd8` (not `0x92dd38`). Re-derive before use (`tools/ida/crosswalk.py`,
 >   the loader's `tools/symgen_manual.tsv`).
+> - **2026-12-20:** Steam build 27429345 moved every VA again (no struct offset): `docs/findings/game-editions-and-voice.md`.
 > - **Area table:** records are **344 B (0x158), from table+4, count at table `+0x56004`** (SE `area_find`
 >   `0x565a20`); there is no 8-B alloc header and it IS reachable (`area_find`'s `this`; EN-old: 336 B,
 >   count `+0x54004`, table at world `+0x103c`).

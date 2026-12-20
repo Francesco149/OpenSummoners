@@ -6,6 +6,13 @@ specific commits where relevant.
 
 ---
 
+## 2026-12-20 — Steam SE build 27429345 (Japanese event voices) documented
+
+- Only the two exes changed + `sotesx_s.dll` added (the 2009 file but for its timestamp). Light recompile, every VA moved, no struct
+  offset did; two voice options changed default and key. `docs/findings/game-editions-and-voice.md`.
+- IDA `ense-en` / `ense-jp` re-exported on it (`--kb`); the old exports keep the tag `-24635888`. rhost stays on the old SE build (its
+  new VAs are listed there). The port target (EN-old) is untouched.
+
 ## 2026-11-28 — leaves-only gates (15 h → 3.5 h), the story's last legs gated, R14 / R15 closed
 
 - **Verification time:** rd legs are prefix chains (83 scenarios = 13.66M frames / pass, 2.87M distinct). `rhost.py legs`

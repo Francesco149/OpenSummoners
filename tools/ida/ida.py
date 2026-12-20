@@ -5,7 +5,7 @@
   python3 tools/ida/ida.py fetch  [EDITION ...]                    # re-fetch outputs only
   python3 tools/ida/ida.py status
 
-EDITIONs (default: all): enold (port target, EN Steam 2012), ense-en (EN Steam SE, sotes_en.exe),
+EDITIONs (default: enold, ense-en, ense-jp; the SE = its CURRENT Steam build, older builds keep a build-id tag): enold (port target, EN Steam 2012), ense-en (EN Steam SE, sotes_en.exe),
 ense-jp (JP build shipped in the SE package, sotes.exe).  Windows layout: C:\\oss-ida\\<ed>\\
 (exe + cached .i64 next to it), outputs C:\\oss-ida\\out\\<ed>\\ → fetched to
 /mnt/ephemeral/opensummoners/decompiled-ida/<ed>/ (derived from the user's binary: never commit).
@@ -20,9 +20,12 @@ WIN = r"C:\oss-ida"
 EDITIONS = {
     # tag: (exe path under C:\oss-ida, expected sha256 prefix of the unpacked exe)
     "enold":   (r"enold\sotes.unpacked.exe", "9e032483b998"),
-    "ense-en": (r"ense-en\sotes_en.exe.unpacked.exe", "36a0294df405"),
-    "ense-jp": (r"ense-jp\sotes.exe.unpacked.exe", "c46353a5b82e"),
+    "ense-en": (r"ense-en-27429345\sotes_en.exe.unpacked.exe", "2a5a5a411c21"),
+    "ense-jp": (r"ense-jp-27429345\sotes.exe.unpacked.exe", "de6250eadac4"),
+    "ense-en-24635888": (r"ense-en\sotes_en.exe.unpacked.exe", "36a0294df405"),     # 2026-08-09 .. 2026-12-19
+    "ense-jp-24635888": (r"ense-jp\sotes.exe.unpacked.exe", "c46353a5b82e"),
 }
+CURRENT = ["enold", "ense-en", "ense-jp"]
 
 def ssh(cmd, check=True, capture=True):
     r = subprocess.run(["ssh", "-o", "BatchMode=yes", "win", cmd], capture_output=capture, text=True)
@@ -72,7 +75,7 @@ def main():
     ap.add_argument("--no-classes", action="store_true")
     ap.add_argument("--fresh", action="store_true", help="re-analyse from the exe (drop the cached .i64)")
     a = ap.parse_args()
-    eds = a.editions or list(EDITIONS)
+    eds = a.editions or CURRENT
     if a.cmd == "status":
         print(ssh(r"Get-ChildItem C:\oss-ida -Recurse -Include *.i64,export_summary.txt | Select FullName,Length,LastWriteTime | ft -AutoSize"))
         return

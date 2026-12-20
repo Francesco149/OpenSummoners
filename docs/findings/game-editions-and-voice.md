@@ -55,6 +55,48 @@ the small ones (14.5% of the bytes); 79% of the ported bytes sit in functions wi
 changes. Globals: 642 EN-old globals mapped by xref votes (`crosswalk_data_enold_ense-en.tsv`).
 rhost runs both (`--edition enold|ense-en`); its SE profile is the crosswalk + 2 hand-read VAs.
 
+### 2026-12-20 — SE build 27429345: the DX event voices ship with the game (exes linked 2026-12-16, version 2.00.02)
+
+Steam depot 1381771 manifest `8937451234852919028` (was buildid 24635888). **3 files differ, 8 are byte-identical:**
+
+| file | packed | unpacked (Steamless) | size (unpacked) | was |
+|---|---|---|---|---|
+| `sotes_en.exe` | `3b91ba7d041d` | **`2a5a5a411c21`** | 72,343,552 | `36a0294df405` |
+| `sotes.exe` (JP) | `a9c67d48b23b` | **`de6250eadac4`** | 72,318,976 | `c46353a5b82e` |
+| `sotesx_s.dll` | `37a062d6127a` | — | 253,206,528 | not in the depot |
+
+- **`sotesx_s.dll` = the 2009 DX disc's file** (`ad15512c6810`) except 2 bytes of its PE link timestamp: same 1,448 clips. The
+  long-circulated "drop the JP DLL in" file and Steam's are interchangeable; the update overwrites a user-supplied one.
+- **Code: a light recompile.** EN 2012 of 2023 matched functions identical but for operands, JP 2014 of 2026. No struct
+  offset moved (122,820 EN displacements compared, 0 differ). EN `.text` after `0x435720` +0x10, after `0x5a83c0` +0x5c0;
+  `.rdata` / `.data` +0x1000, globals past `0x92axxx` +0x1190 (JP globals +0x1a0). **Every VA moved: never reuse one.**
+- **What changed in behaviour:**
+  - Credits (EN `0x5a83c0`, JP `0x5a5db0`): the cast is split into "- Original Voices -" and "- Additional Voices -" (15 more
+    actors); JP gains the Carpe Fulgur translation staff.
+  - Options: "Deluxe Voices" → "Additional Voices", "Sync Textbox Advance to Voice" → "Auto-Advance with Voice"; the dialogue
+    voice help warns that some Japanese event messages may be text only in the English version.
+  - **Two defaults flipped, under new config keys** (settings ctor EN `0x5cbd40`): setting 21 *Select Combat Voice* key 2060 → 2061,
+    default Additional (0) → **Original (1)**; setting 22 *Auto-Advance with Voice* key 2055 → 2056, default 1 → **0**. So a fresh
+    config plays the event voices but the ORIGINAL combat voices. New keys suggest an old config's two choices are not carried
+    over (inferred from the key change, not tested with an old `config.dat`).
+  - Sound-def table: 6 rows that were "silent in deluxe" (`0x7fff`) now have clips: groups 344 / 345 / 346 → 2327, 439 → 2438,
+    436 / 437 → 2435 (206 voiced rows, was 200).
+  - The monster-SFX registrar bug (deluxe id 0 rows dropped while the additional voices are on) is **still there**: 0 / 58 rows
+    unpatched, both editions. With the new default it is not reached.
+  - The other changed functions (event scripts, `0x435720` message loop, …) show register / store reordering; the differing
+    constants there were not read one by one.
+- **Copies:** cold `archive/2026-12-20-sotes-se-build-27429345/` (changed files + unpacked), maximus
+  `/mnt/ephemeral/opensummoners/game/ense-27429345/`. IDA: `ense-en` / `ense-jp` = THIS build; the previous one =
+  `ense-en-24635888` / `ense-jp-24635888`.
+- **rhost still runs build 24635888** (`game/ense`, `EDITIONS` / `UNINIT` in `rhost.c`), so its `ense-en` VAs do not match the
+  `ense-en` IDA export any more. To move it (old → new, each checked by byte-identical functions or unanimous xrefs):
+  image size `0x4503000`, entry `0x5f133b`, flip `0x5e1aa0`, easer `0x438770`, srand `0x5ef729`, rand `0x5ef733`, rng_seed `0x928490`,
+  state_ptr `0x92f17c`, active `0x92eb40`, dlgproc `0x4015a0`, launch `0x92f058`, cfg_screen `0x92f160`, cfg_sound `0x92f164`,
+  zdd `0x92e9e0`, wndproc `0x5d9b60`, hwnd_slot `0x92ea00`, world_ptr `0x92f168`; UNINIT: palcopy `0x48c310`, a `0x5adc2b` / `0x5adf1b`,
+  b `0x41233f` / `0x412346`, c `0x43bcdc` / `0x43bce2`, sbh `0x5f80ba`, e `0x4155e5` / `0x47b7e0`; input poll `0x4383d0`. Then
+  re-calibrate `volatile.ense-en.txt` and re-bless `rh-se-newgame`.
+- Method: `../sotes-mod-loader/tools/rebase_build.py` (old → new map of any VA; `--report` lists the changed functions).
+
 ## File inventory (asset DLLs = resource-only PE: tiny code, one giant `.rsrc`)
 
 Naming decoded from resource contents (`d`=data/gfx, `w`=wave/BGM, `p`=SE, `x_*`=SE-edition
@@ -65,7 +107,7 @@ eXtra, `_en`=English overlay):
 | `sotesd.dll`   | 163,987,456 `c5260e5f` | 163,987,456 `c5260e5f` (**==JP**) | 168,083,456 (differs) | main data / sprites + script/scenario |
 | `sotesw.dll`   | 81,219,584 `947c9318` | 81,219,584 `947c9318` (**==JP**) | 81,801,216 `d8edc031` (differs) | **BGM** — 47 WMA/ASF streams, resource type `DATA` |
 | `sotesp.dll`   | 1,155,072 `a30061…` | 14,188,544 `33a30e…` | 1,155,072 `a93af6…` | **SE** — RIFF/WAVE bank (31 in JP), type `WAVE` (all 3 hashes differ) |
-| `sotesx_s.dll` | **253,206,528** | *ABSENT* | *ABSENT* | **VOICE** — see below |
+| `sotesx_s.dll` | **253,206,528** | *ABSENT* until build 27429345 (2026-12-20), then = JP | *ABSENT* | **VOICE** — see below |
 | `sotesx_d.dll` | 17,711,104 | — | — | SE-edition extra data/CG (CD packaging) |
 | `sotesx_d2.dll`| — | 87,937,024 | — | SE-edition extra data (Steam packaging) |
 | `sotesx_d3.dll`| — | 57,344 | — | tiny extra-data patch |
@@ -99,6 +141,9 @@ lzsotes-packed so not greppable — but EN-SE's `sotes.exe` **is** that same JP-
 | EN-SE `sotes.exe` (JP build) | **YES** | no | minimal | JP text; refs `sotesx_d2/d3` |
 | EN-SE `sotes_en.exe` (EN build) | **NO** | YES | full | EN text; "Deluxe/Original Voices", "Select Combat Voice", "Sync Textbox Advance to Voice", "Setup Voice Manager" |
 | EN-old `sotes.exe` | **NO** | n/a (text baked in) | full | refs only `sotesd/w/p`; no `sinmode`/`.sin` |
+
+> **Superseded for the SE:** since the 2026-08 build the EN exe loads `sotesx_s.dll` itself, and since 2026-12-20 Steam ships it.
+> The table above, "Why EN is silent" and the four answers below describe the July 2026 build.
 
 **Why EN is silent** (user obs: EN has music, dad's opening line unvoiced): the EN-SE
 Steam package = the JP-SE engine + an English exe/overlay bolted on, but it **omits the
