@@ -5,7 +5,7 @@ Each captures the **why** behind our port choices: which Ghidra addresses
 cover which behaviour, struct offsets, calling conventions, retail quirks.
 Cite the `by-address/<va>.c` form (addresses are stable; names rename).
 
-> New to the project? Read order: `STATUS.md` → `memories/HANDOFF.md` →
+> New to the project? Read order: `STATUS.md` → `FRONT.md` →
 > this index → the specific subsystem doc you're about to touch.
 
 ## Boot path (entry → first frame)

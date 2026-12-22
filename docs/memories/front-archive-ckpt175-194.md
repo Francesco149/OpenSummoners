@@ -410,5 +410,5 @@ History only; PROGRESS.md has the dated narrative.
   mapping every VA across JP-SE/EN-SE/EN-old (jpse↔ense 99.6%, EN-old↔EN-SE ~80%), with a
   similarity score per function; `nix develop --command bash tools/vamap/gen_vamap.sh`.
 - **Read next:** changelog → `PROGRESS.md`; deep RE → `findings/` (esp. `freeroam-hud.md`,
-  `freeroam-brake-onset.md`); module layout + open threads → `memories/HANDOFF.md`
+  `freeroam-brake-onset.md`); module layout + open threads → `archive/HANDOFF.md`
   (last rewritten ckpt 155 — stale on the HUD arc).

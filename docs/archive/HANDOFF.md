@@ -1,3 +1,5 @@
+> **History** (state of 2026-10-31, archived 2026-12-22): not current. Open work: `docs/FRONT.md`; changelog: `docs/PROGRESS.md`.
+
 # Session handoff — rolling current state (last updated 2026-10-31)
 
 > **This is a ROLLING file — rewrite the current-state + next-move sections in place
