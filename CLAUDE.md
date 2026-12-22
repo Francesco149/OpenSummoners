@@ -31,7 +31,7 @@ Open work: `docs/FRONT.md`; changelog: `docs/PROGRESS.md` (checkpoints up to 202
   task `oss-rhost-runner`, `C:\oss-rhost\`, binary `oss-rhost.exe`. Wine (`--target wine`, headless; bunker while its ssh is open, else maximus) = logic oracle.
   IDA 9.4 headless: `python3 tools/ida/ida.py export [--kb] [--fresh]`.
 - **Removed 2026-10-31 (USER):** the pre-rhost loop (from-scratch front end, Frida, Ghidra, diff lenses, Trace
-  Studio, WSL launcher; `docs/PROGRESS.md`, last commit `57b8ccb`). Don't resurrect: extend rhost.
+  Studio, WSL launcher; `docs/PROGRESS.md`, last commit `09c591c`). Don't resurrect: extend rhost.
 
 ## Conventions
 - **Terse prose** (responses, docs, commits): telegraphic, symbols OK; code / hex / paths / numbers verbatim.  Delegate mechanical search / build runs to a subagent; keep decomp / parity /

@@ -188,7 +188,7 @@ needed a retail `.osr` of the errands freeroam with DOWN/UP HELD.
 
 **The capture tool (the gap):** the trace-studio proxy only injected the discrete
 RING (one-frame edges); a pose needs a HELD direction.  Added **held-axis
-injection** to the proxy (`tools/capture_proxy/engine_input.h`, committed 2f16a72):
+injection** to the proxy (`tools/capture_proxy/engine_input.h`, committed 9f16ae6):
 hook the leaf key-state query `FUN_005ba520(scancode)` and write 0x80 into
 `device+0x18+scancode` for held scancodes → the producer `FUN_0046a880` fills
 `mgr+0x114..` naturally (quirk #41).  `OSS_HELD_TRACE` = `{"frame":N,"keys":[…]}`,

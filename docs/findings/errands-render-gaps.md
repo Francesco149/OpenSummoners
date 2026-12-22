@@ -143,7 +143,7 @@ tick 1726 reconstructs `differ_px==0, maxd==0`; town **58/58** + errands **73/73
 (no regression).  +host tests `cross_slot_palette_swap_tables` + `apply_slot_palette_swap_noop_paths`.
 Feed: the PORT|RETAIL|DIFF wall+floor montage (floor dark = match).
 
-## 4. The shelf props (notes "missing props in shelves" / "bookshelf missing props") — FIXED (z-order, ckpt 146, `ead9c49`)
+## 4. The shelf props (notes "missing props in shelves" / "bookshelf missing props") — FIXED (z-order, ckpt 146, `5fe1d08`)
 
 [315,343,143,85] + [81,290,102,129] — these were **NOT a missing spawn**.  The port
 ALREADY emits the shelf props (the structure band, `res=1026`/`res=1027`, at the exact

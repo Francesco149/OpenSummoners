@@ -134,14 +134,14 @@ Not reproducible on a fresh MD run with the exact reported monsters. Surviving h
    shift → tail-row sound sets lose slots. Needs either a deep save or the constrained pool
    identified statically (the `0x40ce80` allocation cluster `0x587f00-0x588300`).
 2. **Reporter-side environment**: NOT a bad interim build — `origin/master` never included Fix A
-   (2874247/717cfb2 are local-only), so the reporter ran the initial clean seed, i.e. the SAME
+   (e14ac58/3d6fde3 are local-only), so the reporter ran the initial clean seed, i.e. the SAME
    logic we failed to repro against. Remaining reporter variables: their JP `sotesx_s.dll`
    variant, sound device/config, MD progress. **NEXT: ask the reporter** for `oss_voice.log`,
    how deep in Abyssal Ruins, session length (fresh boot vs hours in), mob density on screen,
    and whether party/attack sounds stayed fine while ONLY those monsters were silent.
 3. Plain SE channel-stealing under mob crowds (would repro stock too — not a patch bug).
 
-Do NOT re-add the registrar retarget (`0x59ccce/0x59ccd8`) — see revert 717cfb2; base game + MD
+Do NOT re-add the registrar retarget (`0x59ccce/0x59ccd8`) — see revert 3d6fde3; base game + MD
 floor 1 provably fine without it.
 
 Provenance: live Frida campaign 2026-07-17 (runs/ennse-voice-repro/startup-*-2026071{6,7}-*),

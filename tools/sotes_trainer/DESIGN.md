@@ -202,7 +202,7 @@ cursor; `pause`/`resume` toggle recording without unhooking.
 
 ## ✅ SESSION 2026-07-18 (B) — trace harness + robustness + warpgate v2 (landmarks)
 A big stabilization + tooling session (USER: "same rigor as the port work, specialized for the
-trainer").  Commits `c1e4ef4`..`da04f59`+:
+trainer").  Commits `551eef3`..`b1456af`+:
 - **Live call-trace harness** (above) — MinHook generic entry thunks → ring → socket dump; VERIFIED.
 - **Crash-resilient trace** — `trace flush {on}` streams the ring to `<exedir>/oss_trace.log` every
   30ms (survives a crash) + `trace_mark` INTERNAL marks (`f0000001` safepoint heartbeat = settle+
@@ -517,7 +517,7 @@ widget) — verified live; (2) pinning the reveal/advance FIELD needs a NORMAL-d
 capture (reveal < total), which the waiting-state capture can't show.
 **Scene-settle debounce (session 6b) — fixes a PRE-EXISTING newgame crash.**  dlgskip-ON through
 `newgame` crashed the game DURING the title→scene transition.  PROVEN pre-existing (not the passive
-gate): rebuilt commit e92abf9 (the old probe-consumption dlgskip) and it crashes IDENTICALLY;
+gate): rebuilt commit 5c1d8f3 (the old probe-consumption dlgskip) and it crashes IDENTICALLY;
 dlgskip-OFF newgame survives in both.  Cause: dlgskip resumes the instant the menu-drive
 (`g_ng_state`) clears and touches the freshly-loaded scene's dialogue widget before it settles →
 fault.  FIX: `DLG_SETTLE_POLLS`=120 (~2s) — hold dlgskip off for a beat after ANY drive

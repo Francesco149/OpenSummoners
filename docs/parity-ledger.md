@@ -7,7 +7,7 @@ first); USER-accepted ones are mirrored in `rhost.py KNOWN_GAPS`.
 
 **Historical — the removed front end** (`opensummoners.exe` vs Frida-captured goldens, ckpt ≤ 2026-10-13):
 "Confirmed bit-exact" and R3–R8.  Their tools (`--capture-frames`, `push_comparison.py`, the Frida harness)
-were removed 2026-10-31 (last commit with them `57b8ccb`); the retail facts they established live in
+were removed 2026-10-31 (last commit with them `09c591c`); the retail facts they established live in
 `docs/findings/`.
 
 ## Confirmed bit-exact (differ_px == 0) — historical (the removed front end)
@@ -96,7 +96,7 @@ _(R1 moved to Confirmed bit-exact above.)_
 - **Trap for next time:** `--watch-write` / `--trap` frame labels run one behind `--dump-at` / the shadow's (a write
   the shadow reports at f90505 showed in the watch only with `--frames` ≥ 90507) — cost one wrong turn here.
 - **Closed 2026-11-27:** the real cause was the dry-run bodies' `+0x68` (site 188, 2 reads, with 187); after the
-  re-bless day11k PASSES hybrid + standalone on Windows and wine (full corpus, `8f509cc`). The round-2 g6 group = the
+  re-bless day11k PASSES hybrid + standalone on Windows and wine (full corpus, `8386f4c`). The round-2 g6 group = the
   same site through another replaced caller.
 
 ### R13 — story-day10b hybrid / standalone ≠ pure from f375239: spike-trap retract damage reads stale stack (RESOLVED 2026-11-24: the undefined-data oracle; found 2026-11-23)
@@ -215,7 +215,7 @@ box); if headless never flakes, propose (USER decision) running the Windows gate
   via retail's surface Lock wrapper 0x5b9490 (`Lock(NULL, &[this+0x30], 1, 0)`, vtable +0x64): the fields are
   retail surface wrappers' `+0x2c` (IDirectDrawSurface7*) / `+0x54` (DDSURFACEDESC2.lpSurface) — stride 0xe0.
 - Fix: `det --calibrate` (36,338 → 36,381 addresses) + re-bless (state_sem only; frame / tick / RNG / fb unchanged
-  on every scenario), as ee1393a.
+  on every scenario), as 12cf97f.
 - **Follow-up (not done):** mask the surface-wrapper fields `+0x2c` / `+0x54` BY FIELD in `rh_state.c`
   (`stackref_slots`-style: live wrappers only, while the value is an external pointer) — shrinks `volatile.enold.txt`
   (an address mask also hides any other object landing there) and is the likely path to headless state_sem ≡ real

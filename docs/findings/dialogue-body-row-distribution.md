@@ -7,7 +7,7 @@ hardcode from empirical data; it's nuanced logic with cases like the box sizing"
 ## The bug
 
 The port rendered body rows at a CONSTANT pitch: `box_y + TEXT_DY + r*LINE_H`.
-ckpt d16ae1a had set `TEXT_DY=29`, `LINE_H=36` — fitted to the **2-line** case at
+ckpt 71dd836 had set `TEXT_DY=29`, `LINE_H=36` — fitted to the **2-line** case at
 tick 717.  That over-spaces the **3-line** lines (retail packs them tighter), so the
 3rd row of "We haven't been here since..." (tick ~770) fell out of the box → the port
 showed only 2 lines.  The real engine does NOT use a constant pitch: it **vertically
@@ -88,6 +88,6 @@ proxy can't name) while the port draws **`res=1110 fr=4/7`** (its box-fill bank)
 "framed box" is a RECON-ORDERING artifact of retail's res=0 tiles vs the GDI text in
 the reconstruction (the on-screen parchment box is the same).  This box-fill
 composite-source difference is pre-existing, affects every dialogue frame equally, and
-is unrelated to the row distribution.  (My commit `a91696f` loosely called it the
+is unrelated to the row distribution.  (My commit `dcfa48a` loosely called it the
 arrow-art debt — this is the accurate characterization.)  A real follow-up only if the
 box FILL itself is later found to diverge on a live frame, not in recon.

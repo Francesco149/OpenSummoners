@@ -21,14 +21,14 @@
 - **Releases:** CI (`ci.yml` / `nightly.yml` / `release.yml`) builds `tools/rhost/build.sh` in `.#ci`; the
   standalone replaces the removed `opensummoners.exe` on releases (nightly prunes stale assets).  Nightly = manual
   trigger only (`gh workflow run nightly.yml`); its notes list the commits since the previous nightly tag.
-  First manual nightly from `57b8ccb`: standalone / res_explorer / version.dll / voice zip, every doc link 200.
+  First manual nightly from `09c591c`: standalone / res_explorer / version.dll / voice zip, every doc link 200.
 - **The pre-rhost loop REMOVED (USER 2026-10-31; CLAUDE.md "Removed"):** src/main.c + 61 drive modules (title /
   newgame / prologue / town / zdd / osr / call_trace …) + 50 headers, src/Makefile, 48 host-test files + 3 old
   port-drive scenarios, Frida (tools/frida*, probe daemon + its MCP), Ghidra tooling, the diff lenses, Trace Studio
   v1/v2 + capture proxy, the launcher, vamap.  Kept: everything rhost links (build.sh MODS) + res_explorer's src
   deps (bitmap_session, map_render, draw_pool, asset_register(_win32), render_id, actor_spawn / _render,
   butterfly, party, base_stat_table, anim_clip); the IDA KB inputs moved to tools/ida/ (retail_fields.json,
-  TagThiscallFunctions.java).  Host suite 363 / 0 / 2.  Last commit with the old tree: `57b8ccb`.
+  TagThiscallFunctions.java).  Host suite 363 / 0 / 2.  Last commit with the old tree: `09c591c`.
 - **KNOWN GAP (USER 2026-10-31: keep; zero it in rhost only if it starts causing problems) — parity-ledger R9 /
   quirk #182:** from f102660 rh-after-prologue's hybrid ≠ pure because
   retail's state-6 skill AI `0x481ac0` dry-runs a cast on stack bodies that keep a leftover byte as f68 (the low
@@ -194,7 +194,7 @@ Recipe + the full cel map: `plans/freeroam-sword-system.md`.
 `PORT-DEBT(char-pose-anim)` RETIRED.**  1053 host pass.  The MOVEMENT was bit-exact (ckpt 153) but
 Arche rendered her idle/walk cel while posing (USER: "slides around in one pose").  To RE the cels
 off the retail draw stream I added **held-axis injection to the trace-studio capture proxy**
-(`tools/capture_proxy/engine_input.h`, commit `2f16a72`): hook the leaf key query `FUN_005ba520`,
+(`tools/capture_proxy/engine_input.h`, commit `9f16ae6`): hook the leaf key query `FUN_005ba520`,
 write `0x80` into `device+0x18+scancode` for held scancodes → the producer `FUN_0046a880` fills
 `mgr+0x114..` (quirk #41).  `OSS_HELD_TRACE` = `{"frame":N,"keys":[…]}`, 3rd arg to `run_proxy.sh`
 (the ring injection was edge-only; the pose needs a HELD direction).  Captured `retail-pose.osr`
@@ -296,12 +296,12 @@ left walk 160-167 / idle 152-154 / crouch 183-184 / up 186-187 == retail.  `PORT
   arrow) + the HUD.**  USER CHOSE: /clear + resolve it fresh = **task #4 "Resolve the res=0 UI sprite bank"
   (the NEXT task — unblocks ICONS + HUD + arrow).**  Path: Frida-hook the icon blit `0x5b9b70` at the icon
   dst (retail seq 536-538) → the bank's res/module → load + a `@@<code>` parser.  Retires the DIALOGUE half
-  of `PORT-DEBT(cutscene-scene-chain)`.  Commit `dded4c8`.  `findings/errands-opening-dialogue.md`.
+  of `PORT-DEBT(cutscene-scene-chain)`.  Commit `a272c87`.  `findings/errands-opening-dialogue.md`.
 - **NEXT after the UI-bank task: task #3 = port + verify ALL freeroam MOVEMENT TYPES** (USER ckpt 152;
   up-to-stop-faster / slide / crouch / sword / attack — the moveset is engine-quirks #~3311; walk/run-dash/
   jump done).
 - **The freeroam HUD is SCOPED + COMMITTED but DEFERRED by USER** (ckpt 152, `findings/freeroam-hud.md` +
-  `tools/trace_studio2/hud_probe.py`, commit `ce332c5`): the full drawcall ground truth (the seq 462-536
+  `tools/trace_studio2/hud_probe.py`, commit `a260d54`): the full drawcall ground truth (the seq 462-536
   overlay layer) + render architecture (`FUN_00494e60` + ~15 sub-renderers) + the dependency analysis (res=0
   UI source sheets, recoverable from the `.osr`; the unported party context → a captured
   `PORT-DEBT(hud-party-context)` stand-in).  Resume after the movement-types task.
@@ -346,7 +346,7 @@ RESOLVED).**  1045 host pass.
 
 ## Prior — ckpt 148
 
-**The errands WALL-TINT is PORTED + PIXEL-EXACT (commit `05e8742`, 1034 host pass).**  Autonomous continuation
+**The errands WALL-TINT is PORTED + PIXEL-EXACT (commit `75bae7e`, 1034 host pass).**  Autonomous continuation
 of the house/errands punch-list (USER away, verification deferred).  The errands floor rendered a WARM BROWN
 where retail is a cooler greenish-gray (USER `osr_notes.jsonl` #4, tick 1726, crop [75,283,30,38]).
 
@@ -385,7 +385,7 @@ where retail is a cooler greenish-gray (USER `osr_notes.jsonl` #4, tick 1726, cr
 
 ## Prior — ckpt 147
 
-**The errands FIREPLACE FIRE is PORTED + PIXEL-EXACT (commits `e320105` spawn + `ad405b1` over-grade fix,
+**The errands FIREPLACE FIRE is PORTED + PIXEL-EXACT (commits `76e01e3` spawn + `dbcaeef` over-grade fix,
 1032 host pass).**  The port showed a black empty recess where retail has a roaring fire (USER `osr_notes.jsonl`
 #3, tick 1726).
 
@@ -404,7 +404,7 @@ where retail is a cooler greenish-gray (USER `osr_notes.jsonl` #4, tick 1726, cr
   fire member: bank 0x1a3, world (32900,33800) [= errands projection of screen 329,178, cam 0/16000] +
   `dst_base (-9,-18)` (the 64x64 cel pivot, fitted).  +host test `errands_fire`.  The proper map-EFFECT spawn
   stays PORT-DEBT(errands-cast).
-- **THE OVER-GRADE FIX (`ad405b1`).**  A settled, frame-MATCHED recon showed the fire SHEET decoded to
+- **THE OVER-GRADE FIX (`dbcaeef`).**  A settled, frame-MATCHED recon showed the fire SHEET decoded to
   different RGB565 pixels (dhash differed while neighbour sheets matched).  ROOT CAUSE: the port's in-game 8bpp
   colour-grade (`main.c` `ar_sprite_decode`, gates 700/850) grades ALL 8bpp sheets except a UI blocklist, but
   retail grades ONLY 0x417c40-getter sheets (tiles/sky) — the fire is a plain-getter EFFECT sheet, so retail
@@ -433,8 +433,8 @@ render-gaps.md` §2/§3:
   autonomous-clean chip (needs the behaviour subsystem); the cel sequence at tick 2413 (res 0x570) is un-decoded.
 
 **NEXT (priority for the USER's return / next session).**
-- (A) the **wall-tint** res 1897/1898 floor decode — **DONE ckpt 148 (`05e8742`)**: per-room palette swap.
-- (D') the **run/dash double-tap** [char-run-trigger] — **DONE ckpt 150 (`43a55f1`)**: `run` derives from the
+- (A) the **wall-tint** res 1897/1898 floor decode — **DONE ckpt 148 (`75bae7e`)**: per-room palette swap.
+- (D') the **run/dash double-tap** [char-run-trigger] — **DONE ckpt 150 (`a138446`)**: `run` derives from the
   live ring (`input_dash_double_tap` + `character_resolve_run`); host-verified end-to-end.  Walk + jump + dash
   all now work on live input.
 - (B) the **house-dialogue-cadence phase fix** — **DONE ckpt 151**: the diagnosis (off `port-dash.osr`)
@@ -469,7 +469,7 @@ render-gaps.md` §2/§3:
 
 ## Prior — ckpt 145
 
-**The house→errands TRANSITION FADE is PORTED + render-correct (commit `22047fb`, 1028 host pass).**  USER
+**The house→errands TRANSITION FADE is PORTED + render-correct (commit `c8cb3d7`, 1028 host pass).**  USER
 added studio notes to `port-errands.osr` flagging gaps leading up to the errands: (#3-5) Arche turns the
 other way at the house, (#6-7) a missing fade-out/fade-in transition, (#8-12) missing errands props.  This
 checkpoint closed the FADE and SCOPED the rest.
@@ -485,7 +485,7 @@ checkpoint closed the FADE and SCOPED the rest.
   scene_fade.c already had both iris patterns.  VERIFIED off a fresh port-errands.osr (per-tick full-frame
   differ, ticks 1672-1729): both sides reach FULL BLACK aligned at tick ~1699 (59k→1379).  +test
   `cutscene_house_exit_cover` (COVER mode 2 / var 1 / one completion); `step_through` now counts the beat-phase
-  completion edge.  **FADE-TIMING FIXED (commit `2a464eb`):** the cover/reveal were ~8t LATE — measured off the
+  completion edge.  **FADE-TIMING FIXED (commit `0c30944`):** the cover/reveal were ~8t LATE — measured off the
   per-tick brightness curve (port cover ~1680, retail ~1672).  NOT a cadence lag (the house dialogue IS tick-1:1,
   dialogue_timeline L0-L7 within 1t).  Root cause: the cover fires on the last house line's CONFIRM (~1670 retail),
   but the nav advanced L17 at 1678 = dialogue_timeline's "adv" which (for a cover-followed line) is the GLYPH-CLEAR
@@ -494,7 +494,7 @@ checkpoint closed the FADE and SCOPED the rest.
   LINGERS over the cover (`cutscene_room.exit_box_hold`=10).  Now the cover darkens TICK-FOR-TICK with retail
   (1669-1689 within 1-2 luma; cover-region differ 30k→~4k).  Also fixed (USER note #16) a stray errands speech
   bubble = the house box_linger box froze half-shrunk in `cs->closing` at chain-complete; cs_finish_beats now
-  clears cs->closing on complete.  Commits `2a464eb`+`6108ea4`.  NAV-BUILD CAVEAT for dialogue_timeline: a
+  clears cs->closing on complete.  Commits `0c30944`+`c60f58d`.  NAV-BUILD CAVEAT for dialogue_timeline: a
   cover-followed last line's nav tick = its confirm (~box_hold ticks BEFORE its measured "adv").
 
 - **THE TURN (USER notes #3-5) — RE'd, NOT yet implemented.**  The emote `0x401e60(Arche,1)` at `0x4d7d80:1170`
@@ -505,7 +505,7 @@ checkpoint closed the FADE and SCOPED the rest.
   beat (CS_BEAT_ACTOR_TURN) on house line 7's lead, main.c switches the room-cast Arche to a one-shot turn clip
   [158,7] then the standing idle [0,1].  Bounded but real plumbing (new beat/action + cross-module signal).
 
-- **THE ERRANDS FURNITURE (USER notes #8/#9/#18-21) — were GENUINELY MISSING, now FIXED (commit `01dc162`).**
+- **THE ERRANDS FURNITURE (USER notes #8/#9/#18-21) — were GENUINELY MISSING, now FIXED (commit `476e1c2`).**
   (I first wrongly guessed these were the reveal-phase offset; the USER corrected with post-reveal notes #19-21
   — the counter/bookshelf/clock are missing at tick 1748/1890 too.)  ROOT CAUSE: they are **CHARACTER-band**
   objects (DATA 1025 layer codes in the 0x111xx-0x112xx / 70000 range — 0x112d1 bookshelf, 0x112d2 counter,
@@ -521,7 +521,7 @@ checkpoint closed the FADE and SCOPED the rest.
   visible-furniture code→bank table, retiring the captured ERRANDS_CAST.
 
 **NEXT:** (A) the errands FIRE (animated effect) + the finer bookshelf shelf-props + the wall tint; (B) the Arche
-house TURN beat (RE'd above) — **DONE ckpt 146 (`cfc6a96`)**; (C) the errands opening dialogue + the freeroam HUD
+house TURN beat (RE'd above) — **DONE ckpt 146 (`1c333ad`)**; (C) the errands opening dialogue + the freeroam HUD
 (USER notes #13-18); (D) the house-dialogue-cadence phase fix (would align the cover-start AND the reveal/furniture
 ticks — the ~13t lag — AND the ckpt-146 turn's ~7t lag).
 
@@ -534,7 +534,7 @@ ticks — the ~13t lag — AND the ckpt-146 turn's ~7t lag).
 map 1:1, implement arche's movement, arche+mom+dad missing on the scene right before errands; synthesize
 whatever trace you need."  All three delivered.
 
-- **HOUSE CAST (Arche+Mom+Dad) — position bit-exact (commit `56161d3`).**  The port suppressed the town cast
+- **HOUSE CAST (Arche+Mom+Dad) — position bit-exact (commit `193c8a8`).**  The port suppressed the town cast
   band in non-town rooms + never repositioned the persistent family.  Added a per-room cast pool
   (`g_room_cast`, `actor_spawn_room_cast`/`HOUSE_CAST` in `actor_spawn.c`): the family (banks 0x8b Arche /
   0xe3 Father / 0xb5 Mother — the SAME town cast banks, which PERSIST across the map reload, render res
@@ -549,7 +549,7 @@ whatever trace you need."  All three delivered.
   **GOTCHA learned: res 1127 = Mother (bank 0xb5), res 1139 = Father (bank 0xe3)** — Father is RIGHTMOST in
   the cast (world 49600 > Mother 38400 in the town).  And bank 0xb5/0xe3 → res 0x467/0x473 PERSIST across the
   map reload (a DIAG confirmed; town_render_free frees only the map, not the asset-register sprite slots).
-- **FREEROAM HAND-OFF — controllable Arche walks the errands (commit `5e76e45`).**  On chain-complete the port
+- **FREEROAM HAND-OFF — controllable Arche walks the errands (commit `7415d2d`).**  On chain-complete the port
   hands off to the bit-exact mover: `freeroam_begin` inits `g_freeroam_char` (a `character`) at world
   (19200,52000) facing right; `freeroam_step` (each errands sim-tick) runs `character_step` on the live
   `g_game_drive.input.axis_held` (the +0x200==0 char-AI path, quirk #103 — the held-trace replay or the live
@@ -561,13 +561,13 @@ whatever trace you need."  All three delivered.
   right; LEFT cels 4-7 via the facing==3 mirror, flip_table[0x8b]=4), IDLE cels 0/1.  VERIFIED off
   `port-freeroam.osr` (--input-trace nav-full-errands + --held-trace a walk; feed_input applies BOTH ring +
   axis): Arche walks RIGHT 162→475px (cels 0-3) then LEFT →181px (cel 6 = the +4 mirror), facing flips.
-  **JUMP wired too (commit `5aa1092`): jump_held = axis_held[4] (the C-button level, KEYMAP DIK_C → axis 4;
+  **JUMP wired too (commit `28f3c43`): jump_held = axis_held[4] (the C-button level, KEYMAP DIK_C → axis 4;
   character_step detects the rising edge); off port-jump.osr her dst-Y arcs ground 336→apex 261→land 336 (the
   bit-exact windup/impulse/variable-height physics).  Extended held_trace to replay the action slots (DIK_C→4
   jump / DIK_X→5 attack + the "jump"/"attack" names) so it's autonomously testable.  Walk + jump work on live
   input.**  Residuals (debt): run/dash double-tap (char-run-trigger); walk-cel cadence time-based not distance-
   locked (char-walk-anim-distance); errands camera = static room snap (no follow yet).
-- **ERRANDS tile-frames bit-exact (commit `f570f14`).**  The errands (DATA 1025) auto-footprint floor/wall
+- **ERRANDS tile-frames bit-exact (commit `dc62022`).**  The errands (DATA 1025) auto-footprint floor/wall
   tiles drew the correct src (footprint dy offset) but the WRONG FRAME — the port emitted `cfg->scene_frame`
   (a constant 0 for the town-area param_3=0x14), so every wall/floor drew its frame-0 placeholder.  ROOT
   CAUSE (proven, not curve-fit): the per-cell tile VARIANT is the cell's **`arg_0c`** (+0xc), NOT scene_frame
@@ -576,7 +576,7 @@ whatever trace you need."  All three delivered.
   read was untested.  Fixed `map_decode.c` (the 0x1b97c/72/77 arms emit `c.arg_0c`).  VERIFIED off
   `port-errands.osr` vs retail.osr (tick 1900): EVERY tile bank's per-frame draw count now == retail (res
   1897/1898/1072/1073/1074); full-frame differ 143978→90939.  Updated `test_map_decode_errands_arms` to arg_0c.
-- **ERRANDS CAST — the family + shop props (commits `7ea34cb` + `71717df`).**  Extended the room cast to the
+- **ERRANDS CAST — the family + shop props (commits `0c58a9c` + `2ac53cc`).**  Extended the room cast to the
   errands (`ERRANDS_CAST`): Father (bank 0xe3) world (51000,50000)@480,320 + Mother (bank 0xb5) world
   (65400,30800)@624,128 + the 10 static shop props/NPCs (res 1027 = bank 0x16c, the prop sheet, 80 frames):
   clip NULL, frame_base = the captured frame, dst_base (0,0) (bank 0x16c has no pivot offset — fr4 lands
@@ -742,7 +742,7 @@ findings/butterfly-direction-sprite.md.  Commit pending this ckpt.
 
 **The THEME-3 transition FADE punch-list (the ckpt-137 USER studio residuals) is CLOSED — the arrival→house
 fade now matches retail: CENTER-OUT, the dialogue box renders OVER the cover, and house L0 lands tick-1:1
-(the +8t is gone).**  Commit `cd1c547`.  Driven by reading the retail `.osr` DRAW STREAM as ground truth
+(the +8t is gone).**  Commit `d9b9384`.  Driven by reading the retail `.osr` DRAW STREAM as ground truth
 (`tools/trace_studio2/draw_probe.py` + a per-column scene_fade cell census), verified tick-1:1 off a fresh
 port capture.  1023 host pass (unchanged).  Engine-quirk #109 extended; `PORT-DEBT(cutscene-fade-variant)`.
 
@@ -984,8 +984,8 @@ Spec: `tools/flow/box_pos_inputs_fields.json`.  Artifacts (gitignored): `runs/bo
 
 ## Where we were — ckpt 131
 
-**The USER drove a frame-by-frame trace-studio pass; FOUR dialogue-rendering bugs fixed** (commits `e8d5c0b`
-errands floor / `1d826c3` house+errands props / `cbbab94` the dialogue-portrait +13 pool-vs-array offset).
+**The USER drove a frame-by-frame trace-studio pass; FOUR dialogue-rendering bugs fixed** (commits `98d864b`
+errands floor / `15a6fd1` house+errands props / `8664ede` the dialogue-portrait +13 pool-vs-array offset).
 Full detail in `PROGRESS.md`; the box-POSITION gap that pass left is closed above (ckpt 132).
 
 ## Where we were — ckpt 130
@@ -994,8 +994,8 @@ Full detail in `PROGRESS.md`; the box-POSITION gap that pass left is closed abov
 paused movement-system arc resumes (trace-studio v2 unblocked it): the town-intro cutscene's room-key swap
 (arrival `0x334be` → house `0x334c8` → errands `0x334dc`) now RELOADS the backdrop per room, the per-room
 `map_decode` tilesets are ported BIT-EXACT, and both interior/freeroam rooms render their real backdrops
-(montages on the feed).  **5 commits** (`c2b1568` M1, `e228150` M2, `c3accc0` M3, `87fafd5` tooling,
-`87bf668` M4); **1009 host pass** (+5).  The **main-goal room (the errands/freeroam scene) renders**; the
+(montages on the feed).  **5 commits** (`5d4cad1` M1, `da8a7d3` M2, `b4a21e4` M3, `7f1a19e` tooling,
+`bbf2016` M4); **1009 host pass** (+5).  The **main-goal room (the errands/freeroam scene) renders**; the
 controllable-Arche hand-off is the next arc.
 
 **What landed (M1–M4):**
@@ -1075,7 +1075,7 @@ tick = the presented state, join on the tick union, keep honest port-only/retail
 flip-axis ±drift search), and `osr_view` grows a native PORT|RETAIL|DIFF three-panel + a precomputed diff
 heat ribbon.  This is the first usable v2 deliverable: a frame-by-frame 1:1 port-vs-retail scrub on the
 parity (sim_tick) axis.**  1002 host pass (unchanged — tooling only, no `src/` engine change).  Two commits:
-`2788ed9` (M6a) + `57260be` (M6b).  Tick-join montages on the feed.
+`7ef2b31` (M6a) + `dbb09be` (M6b).  Tick-join montages on the feed.
 
 **M6a — the JOIN verdict + the streaming reader (`tools/trace_studio2/`, runnable from WSL):**
 - `osr.py` grew `stream_records(path, types)` / `stream_frames` / `read_header` — a BLOCK-BUFFERED iterator
@@ -1133,7 +1133,7 @@ WSLInterop, and shares the exact `osr_scrub` engine the GUI wraps):**
   black PORT panel is the honest gap — port-m5 ends at tick 191).
 
 **M7 — the DRILL-IN + the NOTE hand-off (this ckpt, USER-requested "the M7 stuff plus a simple note
-system").**  Commits `953ee74` (notes) + `b568104` (inspector engine) + `6279274` (inspector GUI).
+system").**  Commits `1b3bc10` (notes) + `1884f7c` (inspector engine) + `0f0e845` (inspector GUI).
 
 - **The NOTE / mark system (the human→agent contract — openrecet N4, our v1 marks/worklist returning).**
   In osr_view dual mode the USER drags a crop rect on any panel (frame-space, drawn live on all 3) + types a
@@ -1168,8 +1168,8 @@ system").**  Commits `953ee74` (notes) + `b568104` (inspector engine) + `6279274
   bar for the room-render/freeroam port: diff the draw streams (the `render_diff` lens, openrecet survey #6)
   and align them.
 
-**M8 — the GAME-STATE panel (this ckpt, USER-requested; openrecet orv3_state model).**  Commits `ba0b801`
-(M8a) + `8da3dcb` (M8c) + `2a6f424` (M8b).  A native, OPT-IN engine-state pillar in the studio.
+**M8 — the GAME-STATE panel (this ckpt, USER-requested; openrecet orv3_state model).**  Commits `b384ffd`
+(M8a) + `79567c8` (M8c) + `b52b8c9` (M8b).  A native, OPT-IN engine-state pillar in the studio.
 - **Format (M8a):** `OSR_STATE` (=14) in `src/osr_format.h` — a generic list of NAMED scalar fields
   `{name[16], kind(hex/int/f32), i64 ival, f64 fval}` (`osr_enc_state`/`osr_dec_state_field` + u64/f64
   helpers).  Extensible: the emitter appends what it reads, the decoder is field-agnostic.
@@ -1232,7 +1232,7 @@ the SAME draw stream the retail proxy captures, from its own sinks, and `--osr-r
 port's live `--capture-frames` BMPs — the port stream is fully SELF-CONTAINED).  Both sides now produce
 one codec's files: retail via the native Frida-free proxy (`tools/capture_proxy/`, M1–M4 — BLIT/SHEET/
 TEXT/FONT/BLEND/CLEAR/SNAP, 71/71 `--validate` snaps clean, ckpt 127), the port via `src/osr_emit.{c,h}`
-(M5, commit `cc99f3a`).  Reconstruction: `--osr-replay` (`src/osr_replay.{c,h}` → `src/osr_recon.c`) +
+(M5, commit `506e94b`).  Reconstruction: `--osr-replay` (`src/osr_replay.{c,h}` → `src/osr_recon.c`) +
 `tools/osr_view` (native ImGui scrubber, ~1.4 ms/frame) — both open either side's file unchanged.
 1002 host pass (+2).  Design + build order M1→M7: `docs/plans/trace-studio-v2.md`.  **v1 is RETIRED
 (ckpt 128, USER directive): do not start the `:8779` web serve or generate `tools/trace_studio.py`
@@ -1320,7 +1320,7 @@ pixel-drift search. Everything heavy runs Windows-side; WSL only orchestrates + 
   shot (flip 1250, 1815 blits) decodes coherently (res=1002 backdrop columns 8×80px, res=2234 `clipped`
   32×32 sub-tiles at the camera scroll dst=-32, KEYSRC st=0x8000 ckey=0xf81f) — matching the documented town
   render. **PERF — FULL TURBO RESTORED (measured):** in-game town ~25 fps first cut → ~56 fps (RWX pages,
-  `ee55e5b`) → **~950 fps (E9-jmp trampoline, `50ec26b`)**. The 6 hot hooks (resolver + 5 blits) are now
+  `fd9744e`) → **~950 fps (E9-jmp trampoline, `9b88098`)**. The 6 hot hooks (resolver + 5 blits) are now
   inline 5-byte E9 jumps with ZERO exceptions/hit (`trampoline.h`); a 30 s run captures 29k frames / 14.6M
   blits, geometry byte-identical to the INT3 baseline. `dhash`/`dst_handle` stay 0 retail-side until M3c.
 - **M3a** — the `.osr` writer. `src/osr_format.h` = the shared pure-C codec (64-B header + framed
@@ -1399,7 +1399,7 @@ cast); the errands questline `0x4dc510`; the later `+0x200=1` transfer.
 ## Where we were — ckpt 124
 
 **The dialogue PORTRAITS are UN-MVP'd — the bust RESOLVES per speaker (USER-requested side-fix). New
-`src/portrait.{c,h}` + the embedded face table; 982 host pass (+4), 0 fail, 6 skip; one commit `ce1af81`.
+`src/portrait.{c,h}` + the embedded face table; 982 host pass (+4), 0 fail, 6 skip; one commit `8e1b237`.
 Montage on the feed.**
 
 **The fix.** The portrait was hardcoded to `g_ar_sprite_slots[663]` — a WRONG character (face-table head
@@ -1414,7 +1414,7 @@ the resolved slot (with the existing cross-fade).
 `0x49d6e0` (`tools/flow/portrait_face_fields.json`, driven by the control-path nav):
 - the speaker→head-state map (the face-table key dword[0]): Arche (code 0xc35a) = 100000101, Father
   (0xc3dc) = 100000211, Mother (0xc440) = 100000212 — constant per character.
-- the VARIANT (the ALIGNMENT fix, commit `1a527cb`): `bVar4`/var-C is FALSE (`in_ECX+0x2f0`==0 every line);
+- the VARIANT (the ALIGNMENT fix, commit `0f28e7e`): `bVar4`/var-C is FALSE (`in_ECX+0x2f0`==0 every line);
   the A (`+0x8`) vs B (`+0xa`) choice is the speaker's body-facing (`0x49d6e0:143`, body+0x2c==3 → A).  It
   is DYNAMIC AND the variants are DIFFERENT busts/SIZES (Father A=676 160x176 vs B=683 176x144) — using one
   column (B) rendered Father L1 as the squished 176x144 (the misaligned overlay the USER flagged).  RE'd
@@ -1452,7 +1452,7 @@ room-render path size.
 
 **The town-intro CUTSCENE now CHAINS arrival→house — the room-key swap is PORTED + BEHAVIORALLY VERIFIED.
 `src/cutscene.{c,h}` grew from a single-script driver to a multi-ROOM sequencer; 978 host pass (+4), 0 fail,
-6 skip; one commit `daa1f65` direct to master. Montage on the feed.**
+6 skip; one commit `e27c7b2` direct to master. Montage on the feed.**
 
 **The chip.** `cutscene.c` walks a ROOMS list modeling the room-key swap (`0x401d40` stages the next key to
 map+0x900/4/8; `0x402030` commits it to `room_state+0x4024`; `0x4d7d80` re-dispatches on the new key — the
@@ -1572,12 +1572,12 @@ chain. 974 host pass (+11 over ckpt 120), 0 fail, 6 skip; 4 commits direct to ma
 directive: un-MVP the controllable Arche (the ckpt-120 live-wire put control in the wrong scene via a
 measured trigger) — remove it, then build the faithful base (live input + the real dialogue-driven hand-off).
 
-**Step 1 — REMOVED the MVP wire** (`src/main.c`; commit `42e0fc1`).  Deleted the
+**Step 1 — REMOVED the MVP wire** (`src/main.c`; commit `9ff390a`).  Deleted the
 `g_arche`/`CHAR_CONTROL_ARM_FRAMES` scaffold (the measured-frame controllable-Arche in the settled-town
 cutaway).  The mover (`src/character.{c,h}`, bit-exact) is UNTOUCHED — its faithful caller returns with step 4.
 
 **Step 2 — FAITHFUL LIVE INPUT** (`src/input_live.{c,h}` NEW + `tests/test_input_live.c`; the port of the
-per-frame producer `FUN_0046a880`; commit `61a6aaa`).  Each frame: rebuild `input_mgr.axis_held[0..6]` from
+per-frame producer `FUN_0046a880`; commit `8bd79cf`).  Each frame: rebuild `input_mgr.axis_held[0..6]` from
 the DIK keyboard snapshot (clear-then-set = the `0x46a880:1497-1538` fill + the `0x56a220` release flush) +
 post a ring event on each key press/release EDGE (the `0x46a880:1380-1496` push, the SAME ring
 `input_trace_replay` injects).  Default keybinds (PORT-DEBT(keybind-config)): arrows → axis[0..3]+ring
@@ -1588,7 +1588,7 @@ exclusive so live keys never perturb a capture.  `live_keyboard_snapshot` = `Get
 6 host tests; boot smoke clean.  **USER VISUAL-VERIFY PENDING** (windowed: title menu navigable with arrows + Z).
 
 **Step 3 — the DIALOGUE ADVANCE** (`src/cutscene.{c,h}` NEW + `tests/test_cutscene.c`; `dialogue.{c,h}`
-+`dialogue_awaiting_advance`; commit `8d4c096`).  The port was stuck on dialogue LINE 1.  Now
++`dialogue_awaiting_advance`; commit `68d6f64`).  The port was stuck on dialogue LINE 1.  Now
 `src/cutscene.c` sequences the real town-gate family conversation — a 10-line script table reduced from
 `0x4d7d80` case 0x334be (lines 33-292) + the beat-runner `0x439690` — Z-advancing through all 10 lines.
 Each line = (speaker dramatist NAME VA, line TEXT VA, face, voice), strings read from the user's exe by VA
@@ -3392,13 +3392,13 @@ the first thing the per-sim-tick actor UPDATE pass drives in the port.
 **The town intro `0x1872d` is PORTED + SPAWN-RE'd + WIRED + USER-CONFIRMED — and
 it's the arrival HORSE-DRAWN CARAVAN, not "the protagonist" (corrects #79/#80).**
 
-- **Render arm (commit `af31c69`):** `actor_render_protagonist` = `0x491ae0`'s
+- **Render arm (commit `e33652e`):** `actor_render_protagonist` = `0x491ae0`'s
   case-`0x1872d` (`0x491ae0:112-192`).  KEY: part 2 (the body) is byte-identical
   to `FUN_0044d160`/`actor_render_describe` (same clip/mirror/angle/link build +
   all three early-return gates); the arm just wraps it with TWO fixed bank-`0x175`
   cels (frame 0 @ x-256, frame 1 @ x-128) → a 3-cel composite at a 128-px pitch.
   Refactored `actor_emit_part`/`actor_emit_layer` out of `actor_render_static`.
-- **Spawn, fully RE'd (commit `08fd0be`):** `0x1872d` is NOT a map object (code
+- **Spawn, fully RE'd (commit `bbff897`):** `0x1872d` is NOT a map object (code
   outside 70000), so `actor_spawn_from_map` never makes it.  Chain: the town intro
   cutscene **`FUN_004d7d80`** (`case 0x334be` = room 210110 / area `0xd2`, gated on
   event flags `0x5f76805`/`0x606aa4f`) → **`FUN_00431d10(0, 0x1872d, anchor=0x65,
@@ -3542,7 +3542,7 @@ draws 32/33 town actors), ahead of the spawn.  Pure, no harness; the SPAWN
 (band population — RE'd ckpt 78 above) + the `0x1872d` animated arm + the
 `game_render` wiring + pixel-verify are the next arc (needs the human for the feed).
 
-- **Ported (commit `0533603`):**
+- **Ported (commit `6d5596e`):**
   - `draw_pool_emit_actor` = **`FUN_00492670`** (`src/draw_pool.c`): the actor
     analog of `draw_pool_emit`; same 0x3c node, mode = `bool(alpha!=0)`, alpha in
     the param8 slot, NULL cel emits nothing.
@@ -3717,7 +3717,7 @@ pillar, and the shared LCG stream is non-deterministic run-to-run EVEN UNDER
 - **DIRECTION (user, ckpt 73):** **defer ALL RNG-order parity** — it reaches 1:1
   later, once every in-scene RNG consumer is RE'd and we match consumption order
   (rng+rngcalls per anchor on both sides; the flow trace now carries `rngcalls`,
-  the unified consumption signal — committed `4c587c0`).  **Do NOT build the
+  the unified consumption signal — committed `7ea74f7`).  **Do NOT build the
   actor-RNG anchor now.**  The next chips are **implementing all the VISUAL elements
   of this scene**; RNG-driven behaviour parity comes after the consumer census.
 - **NEXT (visual elements, simplest first) — now with the blit trace pinpointing them:**

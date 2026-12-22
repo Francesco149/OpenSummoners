@@ -87,7 +87,7 @@ model claude-opus-5-5, effort high, 222 turns, $5.78, 71 min
 ## orchestrator follow-up (2026-11-15)
 
 - verify drift (11 vs 8 ranges, 0 differing dwords) = rh_snap restored pages committed after a savestate as committed
-  zeros → fixed in 9862328 (the commit map is savestate; `--snap-test` now checks the restored state itself).
+  zeros → fixed in c218440 (the commit map is savestate; `--snap-test` now checks the restored state itself).
 - the `-j 4` search crash: the bunker drops a session's run dir when it ends, so its log was lost; `rd` now keeps a dead
   session's rhost.log in the run dir (`ended-*.log`). Cause unknown — re-check on the next crash.
 - `rd verify --real` reported REAL MISMATCH on state_sem (new device-pointer slots in Chartreux / manor rooms, before

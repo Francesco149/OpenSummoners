@@ -35,7 +35,7 @@ Message-only game window; GetClientRect pinned to the reference values; the wind
 and **fb (every presented frame's pixels) equal on 13/15**; state_sem differs on all 15 (fake device pointers stored in
 retail memory — not yet named), fb differs on rh-after-prologue and rh-se-newgame (SE edition). Causes (the fakes' own
 UNSUPPORTED log): the heap-surface DC cache never freed (first divergence f62834 = first exhaustion), SE's 24-bpp
-surfaces. Fixed (4724cb2): **re-gate 2026-11-13: frame / tick / RNG / fb equal on 15/15**; only state_sem differs.
+surfaces. Fixed (bca95c2): **re-gate 2026-11-13: frame / tick / RNG / fb equal on 15/15**; only state_sem differs.
 **state_sem resolved 2026-11-15:** the one word was `0x8a9dac` — the CRT's cached `GetLocaleInfoA` (`___get_qualified_locale`
 0x5c453a copies the IAT value), i.e. an rh_scrub IAT thunk VA. Headless wrapped its fake DDraw / DShow vtables (153 slots)
 before `rh_scrub_iat`, real devices after → every IAT thunk 0x4c80 later. Fix: IAT thunks from 0x5f010000, vtable thunks

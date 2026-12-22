@@ -39,7 +39,7 @@ control coexist):
   the arrow keys / talk button, marked in the string by `@@<char>` codes.
 - Plays AFTER the entry reveal (the fade-from-black recedes ~1725; line 1 first-glyph ~1758).
 
-## The port (ckpt 152, commit `dded4c8`)
+## The port (ckpt 152, commit `a272c87`)
 
 - `cutscene.c`: `TOWN_ERRANDS` line table (the 3 lines, faces 2/2/9, box anchored to the
   spawn world 19200,52000) + `ERRANDS_INTRO` 1-room chain + `cutscene_errands_intro()`.
