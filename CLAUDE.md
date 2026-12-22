@@ -34,7 +34,7 @@ Rolling checkpoint detail: `docs/memories/HANDOFF.md`; changelog: `docs/PROGRESS
   Studio, WSL launcher; `docs/PROGRESS.md`, last commit `57b8ccb`). Don't resurrect: extend rhost.
 
 ## Conventions
-- **Terse prose** (responses, docs, commits): telegraphic, symbols OK; code / hex / paths / numbers verbatim.  Delegate mechanical search / build runs to a cheaper subagent; keep decomp / parity /
+- **Terse prose** (responses, docs, commits): telegraphic, symbols OK; code / hex / paths / numbers verbatim.  Delegate mechanical search / build runs to a subagent; keep decomp / parity /
   porting in the main loop. Data + revert: `docs/audits/2026-06-21-output-efficiency.md`. Orchestration:
   `docs/AGENT-WORKFLOW.md` (update it when a pattern helps or burns you).
 - **Faithful port, drawcall per drawcall (USER).** Bit-exact is the bar: confirmed = rhost says so (shadow 0
@@ -58,8 +58,11 @@ Rolling checkpoint detail: `docs/memories/HANDOFF.md`; changelog: `docs/PROGRESS
 - **Build everything before you push: `bash tools/ci/build_all.sh`** (res_explorer links `src/*.c`: a new dependency
   silently breaks it). **Releases / daily build:** `tools/ci/daily_build.py` (post-commit hook `tools/git-hooks`,
   log `.git/daily-build.log`, opt out `DAILY_BUILD=0`) keeps the `nightly` pre-release ≤ 1 day behind master.
-- **Commits:** logical units as you go, direct to `master`, build + test first, no `git add -A`, trailer by HEREDOC
-  (the attribution line from the session). Push only when asked (or by the daily build).
+- **Commits:** logical units as you go, direct to `master`, build + test first, no `git add -A`, trailer through the
+  `commit-msg` hook (below). Push only when asked (or by the daily build).
+- **Git hooks** (`git config core.hooksPath tools/git-hooks`): `pre-commit` refuses game data / decompiler output /
+  saves; `commit-msg` adds the co-author trailer from `OPENSUMMONERS_AI_COAUTHOR='<your exact model name> <noreply@anthropic.com>'`
+  (unset: untouched); `post-commit` = the daily build.
 - **Everything inside `nix develop`** (`command not found` ⇒ forgot the dev shell; its banner goes to stdout).
 
 ## Run / build
