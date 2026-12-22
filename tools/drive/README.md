@@ -32,8 +32,7 @@ need no replay; saves are a `user\` dir (statue saves), filed under `tests/scena
 | `DRIVER.md` | the one-page card a driving agent reads |
 | `vars.json` | named SotES state shared by all runs (validated entries only) |
 | `tasks/*.md` | task files: start, ordered predicates, forbids, prose |
-| `agent.py` / `agent.sh` | the API-billed driver (Messages API tool loop, hard budget, log); `agent.sh check` = is there credit |
-| `api_check.py` | the credit check (one ~10-token Haiku request; verdict cached 15 min) |
+| `agent.py` / `agent.sh` | the API-billed driver (Messages API tool loop, hard budget, log); opt-in: `RD_API_OK=1` |
 | `../rhost/rh_dev.c` `rh_snap.c` `rh_serve.c` | headless devices, savestates, the command server |
 | `../../docs/game/` | how the game plays, the full route, bosses, side content, the exercise checklist |
 
@@ -70,11 +69,13 @@ an Xvfb batch, so sessions and headless batches run side by side.
 2. **Write the task** (`tasks/NAME.md`): `start:` the latest save that makes it reachable, ordered `steps:` as predicates
    over named state, `forbid:` lines, prose pointing at `docs/game/` sections and findings. Story legs: name the gear / stat-item /
    MoH upgrades the walkthrough suggests on that stretch (DRIVER.md "keep the party strong", USER 2026-11-15). Lint it (`rd lint`).
-3. **Pick the driver kind automatically:** `tools/drive/agent.sh check` → exit 0 (API credit) =
-   `tools/drive/agent.sh tasks/NAME.md --run NAME --budget N` (any number side by side; exit 4 = credit ran out
-   mid-run → hand the task to a subagent); otherwise a Claude Code subagent on the session's own model (owner rule:
-   no model override) with the brief "read tools/drive/DRIVER.md and tools/drive/tasks/NAME.md; your run is NAME;
-   report per the card".
+3. **Hand each task to a driver** with `DRIVER.md` + the task file:
+   - **a subagent of the Claude Code session** (the default): brief = "read `tools/drive/DRIVER.md` and
+     `tools/drive/tasks/NAME.md`; your run is NAME; report per the card";
+   - **`RD_API_OK=1 tools/drive/agent.sh tasks/NAME.md --run NAME --budget N`** ONLY after the owner said in the current
+     session that API credits are available: the credit is shared by several projects and has no balance query, so
+     nothing can check it automatically (a run on a near-empty account just drains it). Without RD_API_OK=1 it refuses.
+     Any number side by side; exit 4 = not opted in, or the credit ran out mid-run (hand the task to a subagent).
 4. **Accept:** `rd accept R NAME --task T`; several finished runs at once: `tools/drive/accept-batch.sh LIST [--gates]`
    ("RUN NAME TASK" lines → accept + calibrate each; stops if none accepted; blesses only the accepted scenarios unless
    `--calibrate` changed the volatile list; Windows ∥ wine; R12 guard re-blesses any existing scenario whose Windows `fb`

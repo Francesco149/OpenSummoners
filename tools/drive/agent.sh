@@ -7,5 +7,4 @@ if [ ! -x "$VENV/bin/python" ]; then
     uv venv --python 3.13 "$VENV" >&2
     uv pip install --python "$VENV/bin/python" "anthropic>=2.6" pillow >&2
 fi
-case "$1" in check) shift; exec "$VENV/bin/python" -u "$HERE/api_check.py" "$@";; esac
 exec "$VENV/bin/python" -u "$HERE/agent.py" "$@"

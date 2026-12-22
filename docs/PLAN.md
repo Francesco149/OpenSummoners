@@ -211,22 +211,12 @@ When the first Ghidra pass completes, prioritize understanding:
 - Asset loader — how the engine pulls bytes from `.rsrc` and the
   oversized DLL companions.
 
-## 7. Subagent policy (carry-forward)
+## 7. Delegation
 
-**Subagents are forbidden by default** for this RE project.  The only
-carve-outs are pure mechanical batch tasks with no judgment surface.
-Anything that involves reading Ghidra output, deciding what to port next,
-or chasing a bug stays inline.
-
-**Carve-out — wide read-only audits.**  When the surface is genuinely wide
-(map the whole binary into subsystems, scout many forward-path clusters at
-once), a `Workflow` of **read-only `Explore` agents** is allowed: each agent
-only reads a band of `docs/decompiled/` and returns a structured map, so no
-agent makes a port decision.  `tools/workflows/subsystem-survey.js` is the
-canonical one; it seeds `docs/ROADMAP.md` + the subsystem map + quirks.  The
-output is decompile-grade (byte-verify before porting).  The porting itself
-(read → write C → test) stays inline.  Mirrors the OpenMare
-`openmare-subsystem-survey` precedent.
+Delegate mechanical batch work and wide read-only audits (map the binary into subsystems, scout forward-path clusters,
+grep the IDA export). Reading the decompile to decide something, choosing what to port next, chasing a bug and the port
+itself (read → write C → test) stay in the main loop. A survey's output is decompile-grade: byte-verify before porting.
+Detail: `docs/AGENT-WORKFLOW.md`.
 
 ## 8. Sibling projects
 
