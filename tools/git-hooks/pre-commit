@@ -9,15 +9,15 @@ assets='\.(bin|dat|wav|ogg|mp3|wmv|avi|bmp|tga|ivt|idx|sav|sav\.gz|exe|dll|osr|r
 derived='(^|/)(all_ida\.(c|asm)|(functions|strings|classes|imports|rtti|vtables)_ida\.tsv|data_xrefs\.tsv|fingerprints\.jsonl)$|crosswalk[^/]*\.tsv$|(^|/)decompiled(-ida)?/'
 private='(^|/)(vendor|_saves)(/|$)'
 bad="$(printf '%s\n' "$staged" | grep -iE "$assets|$derived|$private" || true)"
-# images: only the repo's own pictures under docs/ (retail frames are game assets)
-bad+="$(printf '%s\n' "$staged" | grep -iE '\.(png|jpe?g|gif|webp)$' | grep -v '^docs/' || true)"
+# images and video: none, docs/ included (a picture of the port running shows the game's art)
+bad+="$(printf '%s\n' "$staged" | grep -iE '\.(png|jpe?g|gif|webp|mp4|webm|mkv|mov)$' || true)"
 if [ -n "$bad" ]; then
     echo "pre-commit: refusing game data / derived-from-binary files:" >&2; echo "$bad" >&2; exit 1
 fi
 
 # big files are usually assets or dumps; the port's sources, the input traces / undefined-data records and the docs grow
 big="$(printf '%s\n' "$staged" \
-    | grep -vE '^((src|tools)/.*\.(c|h|cpp|py)|tests/scenarios/[^/]+/(trace\.jsonl|undef(\.wine)?\.txt\.gz)|docs/.*\.(md|png)|tools/rhost/volatile\.[a-z-]+\.txt)$' \
+    | grep -vE '^((src|tools)/.*\.(c|h|cpp|py)|tests/scenarios/[^/]+/(trace\.jsonl|undef(\.wine)?\.txt\.gz)|docs/.*\.md|tools/rhost/volatile\.[a-z-]+\.txt)$' \
     | while read -r f; do [ -n "$f" ] && [ "$(git cat-file -s ":$f" 2>/dev/null || echo 0)" -gt 400000 ] && echo "$f"; done || true)"
 if [ -n "$big" ]; then
     echo "pre-commit: file > 400 KB staged (assets?):" >&2; echo "$big" >&2; exit 1

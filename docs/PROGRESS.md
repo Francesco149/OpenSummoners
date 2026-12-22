@@ -629,7 +629,7 @@ Text as it stood in FRONT.md; not current status. Open work: `FRONT.md`.
   needs many more gameplay traces).
 - README rewritten: status (the standalone, the gates, the limits), how the port went from 233 functions (May–July)
   to the whole engine in Oct 14–24 (rhost, shadow / replace, decomp2c, hybrid coverage → standalone), how to play /
-  build; `docs/media/standalone-frames.png` (rh-my-play frames 5200 / 8000 / 14500, differ_px 0 vs pure retail).
+  build; a README picture, removed 2026-12-22 (rh-my-play frames 5200 / 8000 / 14500, differ_px 0 vs pure retail).
 
 ## 2026-10-24 — the standalone on real Windows: the ZDI exit, fullscreen, the exit routine
 
@@ -1844,7 +1844,7 @@ Text as it stood in FRONT.md; not current status. Open work: `FRONT.md`.
 - **CI/release:** workflows + flake `.#ci` (IMGUI_DIR) ship `res_explorer.exe`;
   `tools/voice_view/` REMOVED. Gate clean (ASF check = 8-byte prefix, not the GUID).
 - **README refresh (USER):** early/non-playable status up front; hero pics
-  (`docs/media/res-explorer.png`, `ennse-voice-install.png`); support-the-author Steam
+  (removed 2026-12-22); support-the-author Steam
   links (SE 1381770 rec + 2012 original 203510); JP voiced-release hunt metadata
   (Deluxe boxed 2009-06-18 Jungle ASIN B0026EQRVE / JP-SE CD; sotesx_s.dll sha256 +
   size); patch target pinned (sotes_en.exe sha256 668f7e1a…, 72,529,416 B, app 1381770

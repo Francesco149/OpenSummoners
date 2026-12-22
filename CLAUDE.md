@@ -51,7 +51,8 @@ Open work: `docs/FRONT.md`; changelog: `docs/PROGRESS.md` (checkpoints up to 202
 - **Engine quirks** (retail ground truth only) → `docs/findings/engine-quirks.md`; RE writeups → `docs/findings/`.
 - **IDA knowledge pack:** names `tools/ida/retail_fields.json`, thiscall rows `tools/ida/TagThiscallFunctions.java`,
   structs `src/*.h` → `tools/ida/gen_knowledge.py` → `ida.py export --kb`.
-- **Visuals:** PNGs under `runs/` or the scratchpad, Read them yourself; nothing pushed anywhere. USER visual review =
+- **Visuals:** PNGs under `runs/` or the scratchpad, Read them yourself; nothing pushed anywhere (no pictures or video of
+  the game in the repo, docs, releases or issues: describe features in text). USER visual review =
   the standalone (`tools/standalone/install-play.sh`).
 - **External leads** (Discord sheet `docs/ods-crossref.md`, survey `docs/audit/subsystem-survey-2026-05-29.json`):
   confirm at the byte level first; proofs → `docs/proofs/`.

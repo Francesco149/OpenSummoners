@@ -19,11 +19,6 @@ your own `sotes.exe` and its DLLs (strings, tables, maps, sprites, sound). Every
 instruction it executes is OpenSummoners' C code. In the recorded playthroughs below, the
 port's output matches the original pixel for pixel.
 
-[![three frames from a recorded playthrough, played by the port](docs/media/standalone-frames.png)](docs/media/standalone-frames.png)
-
-*Frames from a recorded play session, rendered by the standalone port. Each is
-pixel-identical to the original game at the same frame (`differ_px = 0`).*
-
 - **Verified against the original game** on 10 recorded scenarios of the 2012 edition
   (about 240,000 frames: intro, town and house errands, item finds, combat with a party
   ally, a game over and retry, statue saves, the shop, the main menus, quitting). Every
@@ -142,23 +137,21 @@ The game itself, running on OpenSummoners' code (see *Status* and *Play it* abov
 
 ### Resource explorer — `res_explorer.exe`
 
-[![the map inspector rendering the opening town](docs/media/res-explorer.png)](docs/media/res-explorer.png)
+A native viewer/exporter for **every resource type** in the game's files, decoding with the engine's own
+reverse-engineered code. Drop-in run: it auto-detects your install.
 
-[![browsing a sprite sheet](docs/media/res-explorer-sheets.png)](docs/media/res-explorer-sheets.png)
+- **Maps** render exactly as in-game: tiles, scenery, props and townsfolk. Click a cell or an object for its raw record and
+  the sprite it resolves to; overlays for collision, wall flags, blend cells and object markers.
+- **Sprite sheets**: palette panel, colour key, frame grid, zoom up to 16x, pixel readout.
+- **Sound effects and the 1,448-clip Japanese voice bank**: waveform, seekable playback, loop, volume.
+- **BGM streams**, **string tables**, and hex / info views for everything else.
+- **One sortable, filterable list** over all loaded files.
+- **Export** to PNG, WAV, WMA, JSON or TXT, per resource or in bulk, from the window or the command line.
 
-A native viewer/exporter for **every resource type** in the game's files, decoding
-with the engine's own reverse-engineered code: **maps render exactly as in-game**
-(tiles + scenery + props + townsfolk, with per-cell/per-object inspection and debug
-overlays), sprite sheets (palette, colorkey, frame grid), sound effects and the
-1,448-clip Japanese voice bank (waveform, seekable playback), BGM streams, string
-tables — plus hex/info views and PNG/WAV/WMA/JSON/TXT export, per resource or in
-bulk. Drop-in run: it auto-detects your install.
 **[Download the nightly build](https://github.com/Francesco149/OpenSummoners/releases/download/nightly/res_explorer.exe)**
 · docs: [`tools/res_explorer/README.md`](tools/res_explorer/README.md).
 
 ### Japanese voice patch (EN Special Edition)
-
-[![one-line install](docs/media/ennse-voice-install.png)](docs/media/ennse-voice-install.png)
 
 Restores **Japanese dialogue voice** to the English Special Edition (English text +
 JP audio) — something no official English release ever shipped. Install by pasting

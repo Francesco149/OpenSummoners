@@ -1,9 +1,5 @@
 # res_explorer — the SotES resource explorer
 
-[![the map inspector rendering the opening town](../../docs/media/res-explorer.png)](../../docs/media/res-explorer.png)
-
-[![browsing a sprite sheet](../../docs/media/res-explorer-sheets.png)](../../docs/media/res-explorer-sheets.png)
-
 Native Windows viewer/exporter for **every resource type** in Fortune Summoners'
 game files (Dear ImGui + DX11, mingw-cross, 32-bit to match the game DLLs).
 Successor of the old `tools/voice_view` audio lister — same OS resource path the
