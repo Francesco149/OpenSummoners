@@ -213,7 +213,7 @@ def render_status(counts) -> str:
 
 > **DERIVED FILE** — regenerate with `python3 tools/gen_port_ledger.py`.
 > Headline numbers only; narrative lives in `PROGRESS.md`, "right now" in
-> `HANDOFF.md`, durable RE in `findings/`, full map in `port-ledger.md`.
+> `FRONT.md`, durable RE in `findings/`, full map in `port-ledger.md`.
 
 ## Port coverage (engine-proper functions of `sotes.exe`)
 
@@ -252,7 +252,7 @@ understates how much actual instruction volume is ported.
 - `STATUS.md` (this file) — 60-second orientation.
 - `../CLAUDE.md` — the dense auto-loaded entry point (conventions, parity model, paths).
 - `FRONT.md` — the hand-edited current front (source of the block above).
-- `HANDOFF.md` — rolling current-checkpoint detail (module layout + open threads).
+- `archive/HANDOFF.md` — checkpoints up to 2026-10-31 (history).
 - `parity-model.md` — the multi-pillar model; `parity-ledger.md` — confirmed-1:1 guard.
 - `port-debt.md` — synthetic/MVP shortcuts owed back.
 - `port-ledger.md` / `.json` — per-function port status (derived).

@@ -9,7 +9,7 @@ At session start run `python3 tools/ci/daily_build.py` (the daily playable build
 
 ## Current front
 → **`docs/FRONT.md`** (the one hand-edited "now" block, injected into `docs/STATUS.md` by `tools/gen_port_ledger.py`).
-Rolling checkpoint detail: `docs/memories/HANDOFF.md`; changelog: `docs/PROGRESS.md`; multi-session plans: `docs/plans/`.
+Open work: `docs/FRONT.md`; changelog: `docs/PROGRESS.md` (checkpoints up to 2026-10-31: `docs/archive/HANDOFF.md`); multi-session plans: `docs/plans/`.
 
 ## Methodology — rhost (`tools/rhost/README.md`: host, probes, gates, recipes; reset audit `docs/audits/2026-10-14-rhost-methodology.md`)
 - **rhost** runs the user's retail `sotes.exe` INSIDE our process on Windows, deterministically (same trace ⇒ same
