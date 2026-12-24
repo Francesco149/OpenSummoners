@@ -44,6 +44,14 @@ on the port side, 1 wrong claim on the loader side. EN-old VAs unless marked SE.
   cell's bottom row); field A[4] ≠ 0 = facing left. Chest 70220: A[2] id (handle = room×1000 + id when < 1000),
   A[7] item (1/2/3 = copper/silver/gold coins), A[8] count. Perpetuity table = 2048 entries; overflow = fatal
   exit (NOT read in the decompile here).
+- **Map facts from the Navigator's area map** (2026-12-24; live on SE EN 27429345 + EN-old):
+  - Collision region B of a freshly loaded room is a pure function of (tile code, shape): 168 keys / 33 solid codes over all maps of both
+    editions, 0 ambiguous (`map_decode_cell` swept with the emitter intercepted); 0 differing cells against the live SE grid in 24 rooms
+    covering every solid key, so the EN-old arms hold on the SE. Table + tools: `../sotes-mods/tools/nav/gen_tiles.py`.
+  - Rooms entered = the area states `room +0x8` {id, state} (`room_flag_set(r, area, 1)` before every `load_room`), part of the save.
+  - Opened chests = the object states behind the story flags (`fill +0x1804` {handle, state, map}[2048], count `+0x7804`), written from
+    actor `+0xc` when a room is left. 70220 with A[1] = 0 is a shot emitter, with A[6] = 0 only something to examine.
+  - Every area-table exit row has its arrival gate at `+8` (946 / 946 on the SE after `area_xref`).
 - **Text / scripts:** `text_wrap` (`0x40e5e0`): a `%n` inside a run of letters joins both halves into one word
   for wrapping. A kind-0 message box with no actor shows nothing and its wait returns at once. Effect wait
   (`+0x20 = 2`) with no effect running returns after ~80 frames whatever `+0x2c`. Book: title[0x28], then 2052-B
